@@ -50,3 +50,35 @@ a. Type de relation, tables à ajouter :
 b. Type de relation, pourquoi plus subtil :
 
 c. (bonus) Colonne devenue inadaptée, remplacement :
+
+## Pour aller plus loin (optionnel)
+
+## Exercice 6 — Du texte au schéma : la médiathèque
+
+a. Tables, clés primaires, clés étrangères (`table.colonne → table.colonne`), FK qui peuvent être vides :
+
+b. Classement : 1—1 : … · 1—m : … · récursive : … · m—m : …
+
+c. Schéma (sur papier, ou à décrire ici) :
+
+d. Pourquoi `emprunt` a son propre `id` :
+
+e. Chemins :
+1.
+2.
+
+f. Lecteur sans carte ? Carte sans lecteur ? Symboles :
+
+## Exercice 7 — Ce que le modèle ne garantit pas
+
+a. R1 (tâche, story, projet, membre) :
+
+b. R2 (ligne de `sprint_story`) :
+
+c. R3 (boucle de tâches) :
+
+d. Pourquoi les clés étrangères laissent passer ; un `CHECK` suffirait-il ?
+
+e. Contrôle de R2, étape par étape :
+
+f. Ma règle du métier, et une ligne qui la viole :
