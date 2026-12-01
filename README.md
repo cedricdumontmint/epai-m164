@@ -20,8 +20,8 @@ fichier ailleurs avant de le changer.
 
 À la **session 5**, quand vous écrirez votre premier script SQL, vous créerez votre propre
 dépôt personnel (`epai-m164-travaux`) et vous y **relierez cette copie** : le cours restera
-votre source (`upstream`, `git pull --no-edit`), et votre dépôt recevra votre travail
-(`origin`, `git push`), dans le dossier `travaux/`.
+votre source (`origin`, `git pull --no-edit`), et votre dépôt recevra votre travail
+(`perso`, `git push`), dans le dossier `travaux/`.
 
 ## Organisation
 

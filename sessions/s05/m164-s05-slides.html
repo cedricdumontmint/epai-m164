@@ -1071,58 +1071,24 @@ m164 — Créer des bases de données et y insérer des données
 </div>
 
 </section>
-<section id="doù-on-part" class="slide level2 center">
-<h2>D’où on part</h2>
-<ul>
-<li><code>git pull</code> : récupérez les documents du jour</li>
-<li>S04 : vous avez <strong>lu</strong> le modèle complet de SprintBoard</li>
-<li>Aujourd’hui : vous <strong>l’écrivez</strong> en SQL — premières tables : <code>membre</code>, <code>projet</code></li>
-</ul>
-</section>
 <section id="objectifs-de-la-session" class="slide level2 center">
 <h2>Objectifs de la session</h2>
 <p>À la fin de cette session, vous serez capable de :</p>
 <ul>
-<li><strong>créer et supprimer</strong> une base en SQL</li>
-<li>écrire un <strong><code>CREATE TABLE</code></strong> (types, clé primaire, numéro automatique)</li>
-<li>tenir un <strong>script rejouable</strong> <code>sprintboard.sql</code></li>
-<li><strong>exécuter</strong> un script et <strong>lire</strong> une erreur</li>
+<li>créer et supprimer une base en SQL</li>
+<li>écrire un <code>CREATE TABLE</code> (types, clé primaire, numéro automatique)</li>
+<li>tenir un script rejouable <code>sprintboard.sql</code> et lire une erreur</li>
+<li>sauvegarder votre script dans votre dépôt GitHub</li>
 </ul>
 </section>
-<section id="sql-trois-familles" class="slide level2 center">
-<h2>SQL : trois familles</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 36%">
-<col style="width: 36%">
-<col style="width: 28%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Famille</th>
-<th>Sert à…</th>
-<th>Quand</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>DDL</strong></td>
-<td>définir la structure (<code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>)</td>
-<td><strong>S05 – S09</strong></td>
-</tr>
-<tr class="even">
-<td>DML</td>
-<td>manipuler les données (<code>INSERT</code>…)</td>
-<td>S11 – S12</td>
-</tr>
-<tr class="odd">
-<td>Interrogation</td>
-<td>lire (<code>SELECT</code>)</td>
-<td>S15 – S16</td>
-</tr>
-</tbody>
-</table>
-<p>Aujourd’hui : <strong>DDL</strong> — ce qu’Adminer écrivait pour vous en S02</p>
+<section id="doù-on-part" class="slide level2 center">
+<h2>D’où on part</h2>
+<ul>
+<li><code>git pull</code> : récupérez les documents du jour</li>
+<li>S04 : vous avez lu le modèle de SprintBoard</li>
+<li>Aujourd’hui, vous l’écrivez en SQL : <code>membre</code>, puis <code>projet</code></li>
+<li>DDL = définir la structure (<code>CREATE</code>, <code>DROP</code>). Les données viennent en S11, les requêtes en S15</li>
+</ul>
 </section>
 <section id="créer-une-base" class="slide level2 center">
 <h2>Créer une base</h2>
@@ -1131,67 +1097,58 @@ m164 — Créer des bases de données et y insérer des données
 <span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>    <span class="dt">CHARACTER</span> <span class="kw">SET</span> utf8mb4 COLLATE utf8mb4_unicode_ci;</span>
 <span id="cb1-4"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> sprintboard;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>utf8mb4</code> : accents, tréma, émojis</li>
-<li><code>USE</code> : sans lui, les tables ne savent pas où aller</li>
-</ul>
-</section>
-<section id="attention-drop-database" class="slide level2 center">
-<h2>Attention : <code>DROP DATABASE</code></h2>
-<ul>
-<li>Détruit la base <strong>et toutes ses données</strong></li>
-<li>Aucune confirmation, aucune corbeille</li>
-<li>Sans danger <strong>dans un lab</strong> — parce qu’on reconstruit par script</li>
-<li>Dans une vraie entreprise : l’une des commandes les plus dangereuses</li>
+<li><code>DROP</code> efface la base et ses données, sans corbeille</li>
+<li><code>utf8mb4</code> : accents et émojis. <code>USE</code> : choisir la base de travail</li>
 </ul>
 </section>
 <section id="anatomie-dun-create-table" class="slide level2 center">
 <h2>Anatomie d’un <code>CREATE TABLE</code></h2>
 
 <img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDQ0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8IS0tIEJsb2MgZGUgY29kZSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMzAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMjA2IiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjNWY2MzZjIiBzdHJva2Utd2lkdGg9IjIiLz4KCiAgPGcgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxNzE4MWYiPgogICAgPCEtLSBsaWduZSAxIC0tPgogICAgPHRleHQgeD0iNzAiIHk9IjcwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5DUkVBVEUgVEFCTEU8L3RleHQ+CiAgICA8dGV4dCB4PSIxOTYiIHk9IjcwIj5tZW1icmU8L3RleHQ+CiAgICA8dGV4dCB4PSIyNjgiIHk9IjcwIj4oPC90ZXh0PgogICAgPCEtLSBsaWduZSAyIC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxMDIiPmlkPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxMDIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPklOVCBVTlNJR05FRDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM1MiIgeT0iMTAyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5BVVRPX0lOQ1JFTUVOVCBQUklNQVJZIEtFWTwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4NiIgeT0iMTAyIj4sPC90ZXh0PgogICAgPCEtLSBsaWduZSAzIC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxMzQiPm5vbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjIyNiIgeT0iMTM0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5WQVJDSEFSKDYwKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMyNiIgeT0iMTM0Ij4sPC90ZXh0PgogICAgPCEtLSBsaWduZSA0IC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxNjYiPmVtYWlsPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxNjYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPlZBUkNIQVIoMTIwKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMzNyIgeT0iMTY2Ij4sPC90ZXh0PgogICAgPCEtLSBsaWduZSA1IC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxOTgiPmRhdGVfZW50cmVlPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxOTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkRBVEU8L3RleHQ+CiAgICA8IS0tIGxpZ25lIDYgLS0+CiAgICAgIDwvZz4KICA8dGV4dCB4PSI3MCIgeT0iMjE2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE3MTgxZiI+KTs8L3RleHQ+CgogIDwhLS0gUGFzdGlsbGVzIG51bcOpcm90w6llcyAtLT4KICA8ZyBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjY1IiByPSIxMyIgZmlsbD0iIzJhMzc4NyIvPjx0ZXh0IHg9IjcyNiIgeT0iNzAiPjE8L3RleHQ+CiAgICA8Y2lyY2xlIGN4PSI3MjYiIGN5PSI5NyIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjEwMiI+MjwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjEyOSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjEzNCI+MzwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjE2MSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjE2NiI+NDwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjIxMSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjIxNiI+NTwvdGV4dD4KICA8L2c+CgogIDwhLS0gTMOpZ2VuZGUgLS0+CiAgPGcgZm9udC1zaXplPSIxNCIgZmlsbD0iIzE3MTgxZiI+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjI2NiIgcj0iMTEiIGZpbGw9IiMyYTM3ODciLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iMzAwIiByPSIxMSIgZmlsbD0iIzJhMzc4NyIvPgogICAgPGNpcmNsZSBjeD0iNjQiIGN5PSIzMzQiIHI9IjExIiBmaWxsPSIjMmEzNzg3Ii8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjM2OCIgcj0iMTEiIGZpbGw9IiMyYTM3ODciLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNDAyIiByPSIxMSIgZmlsbD0iIzJhMzc4NyIvPgogICAgPGcgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICAgIDx0ZXh0IHg9IjY0IiB5PSIyNzEiPjE8L3RleHQ+PHRleHQgeD0iNjQiIHk9IjMwNSI+MjwvdGV4dD48dGV4dCB4PSI2NCIgeT0iMzM5Ij4zPC90ZXh0PgogICAgICA8dGV4dCB4PSI2NCIgeT0iMzczIj40PC90ZXh0Pjx0ZXh0IHg9IjY0IiB5PSI0MDciPjU8L3RleHQ+CiAgICA8L2c+CiAgICA8dGV4dCB4PSI4OCIgeT0iMjcxIj5DUkVBVEUgVEFCTEUsIHB1aXMgbGUgbm9tIGRlIGxhIHRhYmxlLCBwdWlzIHVuZSBwYXJlbnRow6hzZSBvdXZyYW50ZTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijg4IiB5PSIzMDUiPnVuZSBjb2xvbm5lIHBhciBsaWduZSA6IHNvbiBub20sIHNvbiB0eXBlLCBzZXMgb3B0aW9ucyDDqXZlbnR1ZWxsZXM8L3RleHQ+CiAgICA8dGV4dCB4PSI4OCIgeT0iMzM5Ij5sZSB0eXBlIGRpdCBsYSBuYXR1cmUgZGUgbGEgZG9ubsOpZSA6IFZBUkNIQVIoNjApID0gdGV4dGUgZGUgNjAgY2FyYWN0w6hyZXMgYXUgcGx1czwvdGV4dD4KICAgIDx0ZXh0IHg9Ijg4IiB5PSIzNzMiPnVuZSB2aXJndWxlIHPDqXBhcmUgbGVzIGNvbG9ubmVzLCBtYWlzIGlsIG4neSBlbiBhIHBhcyBhcHLDqHMgbGEgZGVybmnDqHJlPC90ZXh0PgogICAgPHRleHQgeD0iODgiIHk9IjQwNyI+wqsgKTsgwrsgZmVybWUgbGEgbGlzdGUgZXQgdGVybWluZSBsJ2luc3RydWN0aW9uIChsZSBwb2ludC12aXJndWxlIGVzdCBvYmxpZ2F0b2lyZSk8L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
-<section id="types-clé-primaire-numérotation" class="slide level2 center">
-<h2>Types, clé primaire, numérotation</h2>
+<section id="les-mots-à-connaître" class="slide level2 center">
+<h2>Les mots à connaître</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Type</th>
+<th>Mot</th>
+<th>Sens</th>
 <th>Exemple</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>INT UNSIGNED</code></td>
+<td>entier positif</td>
 <td><code>id</code></td>
 </tr>
 <tr class="even">
 <td><code>VARCHAR(n)</code></td>
+<td>texte de n caractères au plus</td>
 <td><code>nom VARCHAR(60)</code></td>
 </tr>
 <tr class="odd">
 <td><code>TEXT</code></td>
+<td>texte long</td>
 <td><code>description</code></td>
 </tr>
 <tr class="even">
 <td><code>DATE</code></td>
+<td>une date</td>
 <td><code>date_debut</code></td>
 </tr>
 <tr class="odd">
 <td><code>BOOLEAN</code></td>
+<td>vrai ou faux</td>
 <td><code>actif</code></td>
+</tr>
+<tr class="even">
+<td><code>AUTO_INCREMENT PRIMARY KEY</code></td>
+<td>clé numérotée automatiquement</td>
+<td><code>id</code></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><code>PRIMARY KEY</code> : identifie chaque ligne</li>
-<li><code>AUTO_INCREMENT</code> : MariaDB numérote toute seule</li>
-</ul>
-</section>
-<section id="nommer-proprement" class="slide level2 center">
-<h2>Nommer proprement</h2>
-<ul>
-<li>français, <code>snake_case</code>, <strong>sans accent</strong>, au singulier</li>
-<li><code>membre</code>, <code>date_entree</code> — jamais <code>Membres</code>, <code>dateEntrée</code></li>
-<li>exactement les noms du <strong>modèle</strong></li>
-</ul>
+<p>Noms : français, <code>snake_case</code>, sans accent, au singulier (<code>membre</code>, <code>date_entree</code>).</p>
 </section>
 <section id="le-script-rejouable" class="slide level2 center">
 <h2>Le script rejouable</h2>
@@ -1200,101 +1157,86 @@ m164 — Créer des bases de données et y insérer des données
 <section id="pourquoi-un-script" class="slide level2 center">
 <h2>Pourquoi un script ?</h2>
 <ul>
-<li><strong>reproductible</strong> : même résultat chez toute la classe</li>
-<li><strong>versionnable</strong> : Git garde chaque étape</li>
-<li><strong>testable</strong> : le rejouer, c’est vérifier qu’il tient debout</li>
-<li>⚠️ le rejeu efface tout, <strong>données comprises</strong></li>
+<li>Reproductible : même résultat chez toute la classe</li>
+<li>Versionnable : Git garde chaque étape</li>
+<li>Testable : le rejouer, c’est vérifier qu’il tient debout</li>
+<li>Attention : un rejeu efface tout, données comprises. Une retouche à la souris disparaît</li>
 </ul>
 </section>
 <section id="exécuter-un-script" class="slide level2 center">
 <h2>Exécuter un script</h2>
 <ul>
-<li><strong>Adminer</strong> : <em>Commande SQL</em> → <em>Exécuter le fichier</em></li>
-<li><strong>Terminal</strong> (Linux, macOS, Git Bash) :</li>
+<li>Adminer : Commande SQL, puis Exécuter le fichier</li>
+<li>Terminal (Linux, macOS, Git Bash) :</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-i</span> m164-mariadb mariadb <span class="at">-uapprenti</span> <span class="at">-pm164lab</span> <span class="op">&lt;</span> sprintboard.sql</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="lire-un-message-derreur" class="slide level2 center">
-<h2>Lire un message d’erreur</h2>
-<p><code>ERROR 1064 … near &#39;…&#39; at line 5</code></p>
+<section id="lire-une-erreur-un-exemple" class="slide level2 center">
+<h2>Lire une erreur : un exemple</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> membre (</span>
+<span id="cb3-2"><a href aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-3"><a href aria-hidden="true" tabindex="-1"></a>    nom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
+<span id="cb3-4"><a href aria-hidden="true" tabindex="-1"></a>    prenom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
+<span id="cb3-5"><a href aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ERROR 1064 … near &#39;prenom VARCHAR(60)&#39; at line 4</code></p>
+<p>La virgule manque à la fin de la ligne 3 : MariaDB s’arrête sur la ligne suivante.</p>
+</section>
+<section id="les-erreurs-du-jour" class="slide level2 center">
+<h2>Les erreurs du jour</h2>
 <ul>
-<li><strong>1046</strong> : <code>USE</code> oublié</li>
-<li><strong>1064</strong> : syntaxe (virgule oubliée ou en trop)</li>
-<li><strong>1075</strong> : <code>AUTO_INCREMENT</code> sans <code>PRIMARY KEY</code></li>
-<li>La faute est <strong>avant</strong> l’extrait cité — souvent à la ligne précédente</li>
+<li>1046 : <code>USE</code> oublié</li>
+<li>1064 : syntaxe, souvent une virgule oubliée ou en trop</li>
+<li>1075 : <code>AUTO_INCREMENT</code> sans <code>PRIMARY KEY</code></li>
+<li>La faute est avant l’extrait cité, souvent à la ligne précédente</li>
 </ul>
 </section>
-<section id="votre-dépôt-de-travaux" class="slide level2 center">
-<h2>Votre dépôt de travaux</h2>
+<section id="git-photographier-son-travail" class="slide level2 center">
+<h2>Git : photographier son travail</h2>
 <ul>
-<li><strong>Compte GitHub</strong> (gratuit) : le nom d’utilisateur est public</li>
-<li><strong>Dépôt privé</strong> <code>epai-m164-travaux</code>, enseignant invité</li>
-<li><strong>Un seul dossier</strong> sur votre machine : <code>epai-m164</code></li>
-<li>Le cours se <strong>lit</strong>, votre travail s’<strong>écrit</strong> dans <code>travaux/</code></li>
+<li>Dépôt : un dossier suivi par Git, avec son historique</li>
+<li>Commit : une photo du travail, avec un message (« S05 : table membre »)</li>
+<li>GitHub : une copie de votre dépôt sur Internet, votre sauvegarde</li>
+<li>Votre dépôt est privé, l’enseignant y est invité</li>
 </ul>
 </section>
 <section id="un-projet-deux-liens" class="slide level2 center">
 <h2>Un projet, deux liens</h2>
 
-<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIExlIGNvdXJzIChHaXRIdWIsIHByb2YpIC0tPgogIDxyZWN0IHg9IjI0IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgbGUgY291cnM8L3RleHQ+CiAgPHRleHQgeD0iMTI5IiB5PSI4NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cHVibGnDqSBwYXIgbCdlbnNlaWduYW50PC90ZXh0PgogIDxyZWN0IHg9IjQ0IiB5PSIxMDQiIHdpZHRoPSIxNzAiIGhlaWdodD0iNjQiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iMTMyIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZXBhaS1tMTY0PC90ZXh0PgogIDx0ZXh0IHg9IjEyOSIgeT0iMTUyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sZWN0dXJlIHNldWxlPC90ZXh0PgoKICA8IS0tIFZvdHJlIGNvcGllIChvcmRpbmF0ZXVyKSAtLT4KICA8cmVjdCB4PSIyOTQiIHk9IjQwIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIzMCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzVmNjM2YyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSI2OCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vm90cmUgb3JkaW5hdGV1cjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51biBzZXVsIGRvc3NpZXIgOiBlcGFpLW0xNjQvPC90ZXh0PgogIDxyZWN0IHg9IjMxNCIgeT0iMTA0IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnNlc3Npb25zLyBsYWJzLyBkYXRhLzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjE1MCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGUgY291cnMgOiBvbiBuZSBtb2RpZmllIHBhczwvdGV4dD4KICA8cmVjdCB4PSIzMTQiIHk9IjE4MiIgd2lkdGg9IjE3MiIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50cmF2YXV4LzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjIzMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dm90cmUgdHJhdmFpbCA6IG9uIHkgw6ljcml0PC90ZXh0PgoKICA8IS0tIFZvdHJlIGTDqXDDtHQgKEdpdEh1YikgLS0+CiAgPHJlY3QgeD0iNTY2IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjY3MSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgdm90cmUgZMOpcMO0dDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wcml2w6ksIGVuc2VpZ25hbnQgaW52aXTDqTwvdGV4dD4KICA8cmVjdCB4PSI1ODYiIHk9IjEwNCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNjcxIiB5PSIxMzIiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5lcGFpLW0xNjQtdHJhdmF1eDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9IjE1MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGVjdHVyZSArIMOpY3JpdHVyZTwvdGV4dD4KCiAgPCEtLSBnaXQgcHVsbCA6IGNvdXJzIC0+IGNvcGllIC0tPgogIDxsaW5lIHgxPSIyMzYiIHkxPSIxMzYiIHgyPSIyOTAiIHkyPSIxMzYiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KICA8dGV4dCB4PSIyNjMiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmdpdCBwdWxsPC90ZXh0PgogIDx0ZXh0IHg9IjI2MyIgeT0iMTU4IiBmb250LXNpemU9IjExIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51cHN0cmVhbTwvdGV4dD4KCiAgPCEtLSBnaXQgcHVzaCA6IGNvcGllIC0+IHZvdHJlIGTDqXDDtHQgLS0+CiAgPGxpbmUgeDE9IjUwOCIgeTE9IjEzNiIgeDI9IjU2MiIgeTI9IjEzNiIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDx0ZXh0IHg9IjUzNSIgeT0iMTIyIiBmb250LXNpemU9IjExIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Z2l0IHB1c2g8L3RleHQ+CiAgPHRleHQgeD0iNTM1IiB5PSIxNTgiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM1ZjYzNmMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm9yaWdpbjwvdGV4dD4KCiAgPHRleHQgeD0iMjQiIHk9IjMwNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+dXBzdHJlYW0gPSBsZSBkw6lww7R0IGQnb8O5IHZpZW50IGxlIGNvdXJzIMK3IG9yaWdpbiA9IHZvdHJlIHByb3ByZSBkw6lww7R0LiBPbiBsaXQgbCd1biwgb24gw6ljcml0IGRhbnMgbCdhdXRyZS48L3RleHQ+CiAgPHRleHQgeD0iMjQiIHk9IjMyNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+VW4gc2V1bCBkb3NzaWVyIHN1ciB2b3RyZSBtYWNoaW5lLCBkZXV4IGxpZW5zIDogYydlc3QgY2UgcXVlIHZvdXMgbWV0dGV6IGVuIHBsYWNlIGRhbnMgbGVzIGV4ZXJjaWNlcyAxIGV0IDIuPC90ZXh0Pgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
-<section id="les-opérations-de-base" class="slide level2 center">
-<h2>Les opérations de base</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Commande</th>
-<th>Effet</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>git status</code> · <code>git diff</code></td>
-<td>voir ce qui a changé</td>
-</tr>
-<tr class="even">
-<td><code>git add</code> · <code>git commit -m &quot;…&quot;</code></td>
-<td>préparer, enregistrer</td>
-</tr>
-<tr class="odd">
-<td><code>git push</code></td>
-<td>envoyer vers <strong>votre</strong> dépôt</td>
-</tr>
-<tr class="even">
-<td><code>git pull --no-edit</code></td>
-<td>recevoir les nouveautés du <strong>cours</strong></td>
-</tr>
-<tr class="odd">
-<td><code>git restore &lt;fichier&gt;</code></td>
-<td>annuler une modification</td>
-</tr>
-</tbody>
-</table>
+<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIExlIGNvdXJzIChHaXRIdWIsIHByb2YpIC0tPgogIDxyZWN0IHg9IjI0IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgbGUgY291cnM8L3RleHQ+CiAgPHRleHQgeD0iMTI5IiB5PSI4NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cHVibGnDqSBwYXIgbCdlbnNlaWduYW50PC90ZXh0PgogIDxyZWN0IHg9IjQ0IiB5PSIxMDQiIHdpZHRoPSIxNzAiIGhlaWdodD0iNjQiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iMTMyIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZXBhaS1tMTY0PC90ZXh0PgogIDx0ZXh0IHg9IjEyOSIgeT0iMTUyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sZWN0dXJlIHNldWxlPC90ZXh0PgoKICA8IS0tIFZvdHJlIGNvcGllIChvcmRpbmF0ZXVyKSAtLT4KICA8cmVjdCB4PSIyOTQiIHk9IjQwIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIzMCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzVmNjM2YyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSI2OCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vm90cmUgb3JkaW5hdGV1cjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51biBzZXVsIGRvc3NpZXIgOiBlcGFpLW0xNjQvPC90ZXh0PgogIDxyZWN0IHg9IjMxNCIgeT0iMTA0IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnNlc3Npb25zLyBsYWJzLyBkYXRhLzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjE1MCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGUgY291cnMgOiBvbiBuZSBtb2RpZmllIHBhczwvdGV4dD4KICA8cmVjdCB4PSIzMTQiIHk9IjE4MiIgd2lkdGg9IjE3MiIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50cmF2YXV4LzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjIzMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dm90cmUgdHJhdmFpbCA6IG9uIHkgw6ljcml0PC90ZXh0PgoKICA8IS0tIFZvdHJlIGTDqXDDtHQgKEdpdEh1YikgLS0+CiAgPHJlY3QgeD0iNTY2IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjY3MSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgdm90cmUgZMOpcMO0dDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wcml2w6ksIGVuc2VpZ25hbnQgaW52aXTDqTwvdGV4dD4KICA8cmVjdCB4PSI1ODYiIHk9IjEwNCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNjcxIiB5PSIxMzIiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5lcGFpLW0xNjQtdHJhdmF1eDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9IjE1MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGVjdHVyZSArIMOpY3JpdHVyZTwvdGV4dD4KCiAgPCEtLSBnaXQgcHVsbCA6IGNvdXJzIC0+IGNvcGllIC0tPgogIDxsaW5lIHgxPSIyMzYiIHkxPSIxMzYiIHgyPSIyOTAiIHkyPSIxMzYiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KICA8dGV4dCB4PSIyNjMiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmdpdCBwdWxsPC90ZXh0PgogIDx0ZXh0IHg9IjI2MyIgeT0iMTU4IiBmb250LXNpemU9IjExIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vcmlnaW48L3RleHQ+CgogIDwhLS0gZ2l0IHB1c2ggOiBjb3BpZSAtPiB2b3RyZSBkw6lww7R0IC0tPgogIDxsaW5lIHgxPSI1MDgiIHkxPSIxMzYiIHgyPSI1NjIiIHkyPSIxMzYiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KICA8dGV4dCB4PSI1MzUiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmdpdCBwdXNoPC90ZXh0PgogIDx0ZXh0IHg9IjUzNSIgeT0iMTU4IiBmb250LXNpemU9IjExIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wZXJzbzwvdGV4dD4KCiAgPHRleHQgeD0iMjQiIHk9IjMwNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+b3JpZ2luID0gbGUgZMOpcMO0dCBkJ2/DuSB2aWVudCBsZSBjb3VycyDCtyBwZXJzbyA9IHZvdHJlIHByb3ByZSBkw6lww7R0LiBPbiBsaXQgbCd1biwgb24gw6ljcml0IGRhbnMgbCdhdXRyZS48L3RleHQ+CiAgPHRleHQgeD0iMjQiIHk9IjMyNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+VW4gc2V1bCBkb3NzaWVyIHN1ciB2b3RyZSBtYWNoaW5lLCBkZXV4IGxpZW5zIDogYydlc3QgY2UgcXVlIHZvdXMgbWV0dGV6IGVuIHBsYWNlIGRhbnMgbGVzIGV4ZXJjaWNlcyAxIGV0IDIuPC90ZXh0Pgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
+<section id="le-cycle-de-sauvegarde" class="slide level2 center">
+<h2>Le cycle de sauvegarde</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                           <span class="co"># qu&#39;est-ce qui a changé ?</span></span>
+<span id="cb4-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add travaux                      <span class="co"># choisir les fichiers</span></span>
+<span id="cb4-3"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;S05 : table membre&quot;</span>   <span class="co"># prendre la photo</span></span>
+<span id="cb4-4"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                             <span class="co"># l&#39;envoyer sur GitHub</span></span>
+<span id="cb4-5"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--no-edit</span>                   <span class="co"># recevoir le cours</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="à-vous-sept-exercices" class="slide level2 flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
-<h2>À vous : sept exercices</h2>
-<ol type="1">
-<li>🔹 Compte GitHub et dépôt personnel</li>
-<li>🔹 Relier le projet du cours à votre dépôt</li>
-<li>🔸 Les opérations de base de Git</li>
-<li>🔹 Le script de départ et <code>membre</code></li>
-<li>🔸 Écrire <code>projet</code></li>
-<li>🔸 Chasse aux erreurs <em>(complément)</em></li>
-<li>🔺 Le script fait foi <em>(complément)</em></li>
-</ol>
-</section>
-<section id="à-retenir" class="slide level2 center">
-<h2>À retenir</h2>
+<section id="synthèse" class="slide level2 center">
+<h2>Synthèse</h2>
 <ul>
-<li>DDL : <code>CREATE</code>, <code>DROP</code> — la structure</li>
-<li>Un script rejouable, jamais de retouche à la souris</li>
+<li>Un script SQL rejouable, jamais de retouche à la souris</li>
+<li><code>CREATE TABLE</code> : une colonne par ligne, virgules, type, clé primaire</li>
+<li>Une erreur se lit à l’endroit cité et à la ligne d’avant</li>
 <li><code>git add</code>, <code>git commit</code>, <code>git push</code> : sauvegardez <code>sprintboard.sql</code></li>
 </ul>
+</section>
+<section id="à-vous-7-exercices" class="slide level2 flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
+<h2>À vous : 7 exercices</h2>
+<ol type="1">
+<li>Compte GitHub et dépôt personnel</li>
+<li>Configurer Git et relier votre dépôt</li>
+<li>Vos premières sauvegardes</li>
+<li>Le script de départ et <code>membre</code></li>
+<li>Écrire <code>projet</code></li>
+<li>Chasse aux erreurs (complément)</li>
+<li>Le script fait foi (complément)</li>
+</ol>
 </section>
 <section id="la-suite" class="slide level2 dark center" data-background-gradient="radial-gradient(1100px 520px at 18% -8%, #1d1f27, transparent 60%), linear-gradient(#14151b, #14151b)">
 <h2>La suite</h2>
 <ul>
-<li>S06 : <strong>types</strong> variés (dates, décimaux…), <code>ALTER TABLE</code></li>
-<li>PostgreSQL entre en scène : même modèle, autre <strong>dialecte</strong></li>
+<li>S06 : types variés (dates, décimaux), <code>ALTER TABLE</code></li>
+<li>PostgreSQL entre en scène : même modèle, autre dialecte</li>
 <li>Cinq tables de plus pour votre script</li>
 </ul>
 
