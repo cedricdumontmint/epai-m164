@@ -1020,8 +1020,11 @@ m164 — Créer des bases de données et y insérer des données
 <ul>
 <li><code>git pull</code> : récupérez les documents du jour</li>
 <li>QCM formatif (10 min) sur S02 et S03</li>
-<li>Rappel : un symbole se lit depuis sa table. Exemple : <code>sprint.projet_id → projet.id</code>, <code>1</code> contre <code>sprint</code>, <code>mc</code> contre <code>projet</code></li>
-<li>La FK se place dans la table qui porte le <code>1</code> ou le <code>c</code></li>
+<li>Rappel : un symbole se lit depuis la table où il est écrit</li>
+<li><code>sprint.projet_id → projet.id</code></li>
+<li>Contre <code>sprint</code> : <code>1</code>, un sprint appartient à exactement un projet</li>
+<li>Contre <code>projet</code> : <code>mc</code>, un projet compte zéro, un ou plusieurs sprints</li>
+<li>La FK est dans <code>sprint</code>, la table qui porte le <code>1</code></li>
 </ul>
 </section>
 <section id="les-données" class="slide level2 center">
