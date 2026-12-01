@@ -5,10 +5,10 @@
 
 ## Exercice 1 — Une relation 1—1 à la loupe
 
-1. FK (contre quelle table lit-on le `1` ?) :
+1. FK, écrite `table.colonne → table.colonne` :
 2. Étiquette contre `membre` ; un membre est lié à … dossier(s) RH :
 3. Étiquette contre `dossier_rh` ; un dossier RH est lié à … membre(s) :
-4. Règle supplémentaire :
+4. Mot qui distingue la FK, et ce qu'il change :
 5. Données sensibles, deux raisons :
 
 ## Exercice 2 — Lire une table d'association
@@ -18,7 +18,9 @@
 3.
 4.
 5.
-6. Étiquette contre `participation` ; contre `membre` :
+6. Une ligne de `participation` est liée à combien de membres ? à combien de projets ? (symboles contre `participation`) :
+   Un membre est lié à combien de lignes de `participation`, au minimum et au maximum ? (symbole contre `membre`) :
+   Dans quelle table se trouvent les deux FK ? :
 
 ## Exercice 3 — Inventaire et clés étrangères
 
@@ -32,7 +34,9 @@ d. Table avec le plus de FK / tables sans FK :
 
 ## Exercice 4 — Qualifier et traverser
 
-a. Classement des FK : 1—1 : … · 1—m : … · récursive : … · m—m : …
+a. Classement des FK (numéros de l'exercice 3) : 1—1 : … · 1—m : … · récursive : … · m—m : …
+
+Nombre de relations de chaque type : 1—1 : … · 1—m : … · récursive : … · m—m : … (total des FK : …)
 
 FK qui portent un `c` (peuvent être vides) :
 
