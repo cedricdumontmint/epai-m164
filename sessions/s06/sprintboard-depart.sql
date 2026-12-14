@@ -10,6 +10,9 @@ DROP DATABASE IF EXISTS sprintboard;
 CREATE DATABASE sprintboard CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE sprintboard;
 
+-- ------------------------------------------------------------
+-- Table membre (session 05)
+-- ------------------------------------------------------------
 CREATE TABLE membre (
     id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nom         VARCHAR(60),
@@ -19,6 +22,9 @@ CREATE TABLE membre (
     actif       BOOLEAN
 );
 
+-- ------------------------------------------------------------
+-- Table projet (session 05)
+-- ------------------------------------------------------------
 CREATE TABLE projet (
     id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nom             VARCHAR(80),
@@ -29,15 +35,30 @@ CREATE TABLE projet (
 );
 
 -- ------------------------------------------------------------
--- Exercice 2 : tables sprint et epic
+-- Table sprint   (exercice 2)
 -- ------------------------------------------------------------
+-- À vous d'écrire le CREATE TABLE.
 
 
 -- ------------------------------------------------------------
--- Exercice 3 : tables user_story et tache
+-- Table epic     (exercice 2)
 -- ------------------------------------------------------------
+-- À vous d'écrire le CREATE TABLE.
 
 
 -- ------------------------------------------------------------
--- Exercice 4 : table commentaire
+-- Table user_story   (exercice 3)
 -- ------------------------------------------------------------
+-- À vous d'écrire le CREATE TABLE.
+
+
+-- ------------------------------------------------------------
+-- Table tache        (exercice 3)
+-- ------------------------------------------------------------
+-- À vous d'écrire le CREATE TABLE.
+
+
+-- ------------------------------------------------------------
+-- Table commentaire  (exercice 4)
+-- ------------------------------------------------------------
+-- À vous d'écrire le CREATE TABLE.

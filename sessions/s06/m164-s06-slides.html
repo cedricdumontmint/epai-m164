@@ -1071,160 +1071,150 @@ m164 — Créer des bases de données et y insérer des données
 </div>
 
 </section>
-<section id="doù-on-part" class="slide level2 center">
-<h2>D’où on part</h2>
-<ul>
-<li><code>git pull --no-edit</code> : récupérez les documents du jour</li>
-<li>S05 : votre script crée <code>membre</code> et <code>projet</code></li>
-<li>Aujourd’hui : <strong>7 tables</strong>, les bons <strong>types</strong>, et <strong>PostgreSQL</strong></li>
-</ul>
-</section>
 <section id="objectifs-de-la-session" class="slide level2 center">
 <h2>Objectifs de la session</h2>
 <p>À la fin de cette session, vous serez capable de :</p>
 <ul>
-<li><strong>choisir</strong> le bon type de données</li>
+<li>choisir le bon type de données, et vérifier ses refus</li>
 <li>ajouter 5 tables à votre script</li>
-<li>utiliser <strong><code>ALTER TABLE</code></strong> et <code>DROP TABLE</code></li>
-<li>distinguer <strong>SQL standard</strong> et <strong>dialecte</strong></li>
-<li><strong>porter</strong> votre script sur PostgreSQL</li>
+<li>modifier une table avec <code>ALTER TABLE</code>, sans la perdre</li>
+<li>revenir en arrière avec un point de sauvegarde</li>
 </ul>
 </section>
 <section id="le-type-est-une-règle" class="slide level2 center">
 <h2>Le type est une règle</h2>
 <ul>
 <li>Il dit ce que la colonne <strong>accepte</strong>… et ce qu’elle <strong>refuse</strong></li>
-<li><code>DATE</code> refuse « 2026-02-31 » ; un texte l’accepte</li>
+<li><code>DATE</code> refuse <code>&#39;2026-02-31&#39;</code>, un <code>VARCHAR</code> l’accepterait</li>
 <li>Choisir un type, c’est écrire une règle du métier</li>
 </ul>
 </section>
 <section id="cinq-familles-de-types" class="slide level2 center">
 <h2>Cinq familles de types</h2>
 
-<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDQ0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB4PSI0MCIgeT0iMjQiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzQiIHJ4PSI4IiBmaWxsPSIjMTcxODFmIi8+CiAgPGcgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+CiAgICA8dGV4dCB4PSI1MiIgeT0iNDYiPkZhbWlsbGU8L3RleHQ+CiAgICA8dGV4dCB4PSIxNzYiIHk9IjQ2Ij5NYXJpYURCPC90ZXh0PgogICAgPHRleHQgeD0iMzkyIiB5PSI0NiI+UG9zdGdyZVNRTDwvdGV4dD4KICAgIDx0ZXh0IHg9IjYzMCIgeT0iNDYiPkV4ZW1wbGVzPC90ZXh0PgogIDwvZz4KICA8cmVjdCB4PSI0MCIgeT0iNTgiIHdpZHRoPSI3MjAiIGhlaWdodD0iNTgiIGZpbGw9IiNmM2YzZWUiLz4KICA8dGV4dCB4PSI1MiIgeT0iOTIiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkVudGllcnM8L3RleHQ+CiAgPHRleHQgeD0iMTc2IiB5PSI4NCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPlRJTllJTlQgwrcgSU5UIMK3IEJJR0lOVDwvdGV4dD4KICA8dGV4dCB4PSIxNzYiIHk9IjEwNCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+KyBVTlNJR05FRCA6IHBvc2l0aWZzIHNldWxlbWVudDwvdGV4dD4KICA8dGV4dCB4PSIzOTIiIHk9Ijg0IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzJhMzc4NyI+U01BTExJTlQgwrcgSU5URUdFUiDCtyBCSUdJTlQ8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIxMDQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1ZjYzNmMiPnBhcyBkJ1VOU0lHTkVEPC90ZXh0PgogIDx0ZXh0IHg9IjYzMCIgeT0iODQiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmlkLCBwb2ludHMsPC90ZXh0PgogIDx0ZXh0IHg9IjYzMCIgeT0iMTA0IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5udW1lcm88L3RleHQ+CiAgPHJlY3QgeD0iNDAiIHk9IjExNiIgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1OCIgZmlsbD0iI2ZmZmZmZiIvPgogIDx0ZXh0IHg9IjUyIiB5PSIxNTAiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPlRleHRlPC90ZXh0PgogIDx0ZXh0IHg9IjE3NiIgeT0iMTQyIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+VkFSQ0hBUihuKSDCtyBURVhUPC90ZXh0PgogIDx0ZXh0IHg9IjE3NiIgeT0iMTYyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIj5uID0gbG9uZ3VldXIgbWF4aW1hbGU8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIxNDIiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMmEzNzg3Ij5WQVJDSEFSKG4pIMK3IFRFWFQ8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIxNjIiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1ZjYzNmMiPmlkZW50aXF1ZTwvdGV4dD4KICA8dGV4dCB4PSI2MzAiIHk9IjE0MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+bm9tLDwvdGV4dD4KICA8dGV4dCB4PSI2MzAiIHk9IjE2MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+ZGVzY3JpcHRpb248L3RleHQ+CiAgPHJlY3QgeD0iNDAiIHk9IjE3NCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSI1OCIgZmlsbD0iI2YzZjNlZSIvPgogIDx0ZXh0IHg9IjUyIiB5PSIyMDgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkTDqWNpbWF1eCBleGFjdHM8L3RleHQ+CiAgPHRleHQgeD0iMTc2IiB5PSIyMDAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5ERUNJTUFMKHAsIHMpPC90ZXh0PgogIDx0ZXh0IHg9IjE3NiIgeT0iMjIwIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIj5wIGNoaWZmcmVzIGRvbnQgcyBhcHLDqHMgbGEgdmlyZ3VsZTwvdGV4dD4KICA8dGV4dCB4PSIzOTIiIHk9IjIwMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMyYTM3ODciPk5VTUVSSUMocCwgcyk8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIyMjAiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1ZjYzNmMiPkRFQ0lNQUwgYWNjZXB0w6kgYXVzc2k8L3RleHQ+CiAgPHRleHQgeD0iNjMwIiB5PSIyMDgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmVzdGltYXRpb25faDwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMjMyIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjU4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHRleHQgeD0iNTIiIHk9IjI2NiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+RGF0ZXMgZXQgaGV1cmVzPC90ZXh0PgogIDx0ZXh0IHg9IjE3NiIgeT0iMjU4IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+REFURSDCtyBEQVRFVElNRTwvdGV4dD4KICA8dGV4dCB4PSIxNzYiIHk9IjI3OCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+VElNRVNUQU1QIDogcGxhZ2UgbGltaXTDqWU8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIyNTgiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMmEzNzg3Ij5EQVRFIMK3IFRJTUVTVEFNUDwvdGV4dD4KICA8dGV4dCB4PSIzOTIiIHk9IjI3OCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+cGFzIGRlIERBVEVUSU1FPC90ZXh0PgogIDx0ZXh0IHg9IjYzMCIgeT0iMjU4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5kYXRlX2RlYnV0LDwvdGV4dD4KICA8dGV4dCB4PSI2MzAiIHk9IjI3OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+ZGF0ZV9oZXVyZTwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMjkwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjU4IiBmaWxsPSIjZjNmM2VlIi8+CiAgPHRleHQgeD0iNTIiIHk9IjMyNCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+VnJhaSAvIGZhdXg8L3RleHQ+CiAgPHRleHQgeD0iMTc2IiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5CT09MRUFOPC90ZXh0PgogIDx0ZXh0IHg9IjE3NiIgeT0iMzM2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIj5zdG9ja8OpIGNvbW1lIFRJTllJTlQoMSk8L3RleHQ+CiAgPHRleHQgeD0iMzkyIiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMmEzNzg3Ij5CT09MRUFOPC90ZXh0PgogIDx0ZXh0IHg9IjM5MiIgeT0iMzM2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIj52cmFpIHR5cGUgYm9vbMOpZW48L3RleHQ+CiAgPHRleHQgeD0iNjMwIiB5PSIzMjQiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmFjdGlmPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSI1OCIgd2lkdGg9IjcyMCIgaGVpZ2h0PSIyOTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U2ZTZlMiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAiIHk9IjM3OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+Q2hvaXNpciBsZSB0eXBlLCBjJ2VzdCBkaXJlIGNlIHF1ZSBsYSBjb2xvbm5lIGNvbnRpZW50IOKAlCBldCBjZSBxdSdlbGxlIHJlZnVzZXJhIGRlIGNvbnRlbmlyLjwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iNDAyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjM2E0YmIzIj7DgCDDqXZpdGVyIDogRkxPQVQgcG91ciBkZSBsJ2FyZ2VudCDCtyBWQVJDSEFSKDI1NSkgcGFydG91dCDCtyB1bmUgZGF0ZSBzdG9ja8OpZSBjb21tZSBkdSB0ZXh0ZS48L3RleHQ+Cjwvc3ZnPgo=" style="width:100.0%" class="r-stretch"></section>
-<section id="entiers-choisir-la-bonne-taille" class="slide level2 center">
-<h2>Entiers : choisir la bonne taille</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Type</th>
-<th>Valeurs</th>
-<th>Exemple</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>TINYINT UNSIGNED</code></td>
-<td>0 à 255</td>
-<td><code>points</code></td>
-</tr>
-<tr class="even">
-<td><code>SMALLINT UNSIGNED</code></td>
-<td>0 à 65 535</td>
-<td><code>numero</code> du sprint</td>
-</tr>
-<tr class="odd">
-<td><code>INT UNSIGNED</code></td>
-<td>0 à 4,29 milliards</td>
-<td><code>id</code></td>
-</tr>
-</tbody>
-</table>
-<p><code>UNSIGNED</code> : jamais de valeur négative pour un compteur</p>
+<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDQ0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8cmVjdCB4PSI0MCIgeT0iMjQiIHdpZHRoPSI3MjAiIGhlaWdodD0iMzQiIHJ4PSI4IiBmaWxsPSIjMTcxODFmIi8+CiAgPGcgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+CiAgICA8dGV4dCB4PSI1MiIgeT0iNDYiPkZhbWlsbGU8L3RleHQ+CiAgICA8dGV4dCB4PSIxOTAiIHk9IjQ2Ij5UeXBlcyBNYXJpYURCPC90ZXh0PgogICAgPHRleHQgeD0iNDQwIiB5PSI0NiI+Q2UgcXUnaWwgcmVmdXNlPC90ZXh0PgogICAgPHRleHQgeD0iNjQwIiB5PSI0NiI+RXhlbXBsZTwvdGV4dD4KICA8L2c+CiAgPHJlY3QgeD0iNDAiIHk9IjU4IiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjU4IiBmaWxsPSIjZjNmM2VlIi8+CiAgPHRleHQgeD0iNTIiIHk9IjkyIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5FbnRpZXJzPC90ZXh0PgogIDx0ZXh0IHg9IjE5MCIgeT0iODQiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5USU5ZSU5UIMK3IElOVDwvdGV4dD4KICA8dGV4dCB4PSIxOTAiIHk9IjEwNCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+KyBVTlNJR05FRCA9IHBvc2l0aWZzPC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iODQiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmxlcyBkw6ljaW1hbGVzLCBsZXMgbsOpZ2F0aWZzPC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iMTA0IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj4oc2kgVU5TSUdORUQpLCBsZXMgZMOpcGFzc2VtZW50czwvdGV4dD4KICA8dGV4dCB4PSI2NDAiIHk9Ijg0IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5pZCwgcG9pbnRzLDwvdGV4dD4KICA8dGV4dCB4PSI2NDAiIHk9IjEwNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+bnVtZXJvPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSIxMTYiIHdpZHRoPSI3MjAiIGhlaWdodD0iNTgiIGZpbGw9IiNmZmZmZmYiLz4KICA8dGV4dCB4PSI1MiIgeT0iMTUwIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5UZXh0ZTwvdGV4dD4KICA8dGV4dCB4PSIxOTAiIHk9IjE0MiIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPlZBUkNIQVIobikgwrcgVEVYVDwvdGV4dD4KICA8dGV4dCB4PSIxOTAiIHk9IjE2MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+biA9IGxvbmd1ZXVyIG1heGltYWxlPC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iMTQyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5wbHVzIGRlIG4gY2FyYWN0w6hyZXM8L3RleHQ+CiAgPHRleHQgeD0iNDQwIiB5PSIxNjIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPihURVhUIDogcGFzIGRlIGxpbWl0ZSB1dGlsZSk8L3RleHQ+CiAgPHRleHQgeD0iNjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPm5vbSw8L3RleHQ+CiAgPHRleHQgeD0iNjQwIiB5PSIxNjIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmRlc2NyaXB0aW9uPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSIxNzQiIHdpZHRoPSI3MjAiIGhlaWdodD0iNTgiIGZpbGw9IiNmM2YzZWUiLz4KICA8dGV4dCB4PSI1MiIgeT0iMjA4IiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5Ew6ljaW1hdXggZXhhY3RzPC90ZXh0PgogIDx0ZXh0IHg9IjE5MCIgeT0iMjAwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+REVDSU1BTChwLCBzKTwvdGV4dD4KICA8dGV4dCB4PSIxOTAiIHk9IjIyMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+cCBjaGlmZnJlcywgZG9udCBzIGFwcsOocyBsYSB2aXJndWxlPC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iMjAwIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj50cm9wIGdyYW5kIDogZXJyZXVyIDs8L3RleHQ+CiAgPHRleHQgeD0iNDQwIiB5PSIyMjAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPmTDqWNpbWFsZXMgZW4gdHJvcCA6IGFycm9uZGllczwvdGV4dD4KICA8dGV4dCB4PSI2NDAiIHk9IjIwMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+ZXN0aW1hdGlvbl9oLDwvdGV4dD4KICA8dGV4dCB4PSI2NDAiIHk9IjIyMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+bW9udGFudDwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMjMyIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjU4IiBmaWxsPSIjZmZmZmZmIi8+CiAgPHRleHQgeD0iNTIiIHk9IjI2NiIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+RGF0ZXMgZXQgaGV1cmVzPC90ZXh0PgogIDx0ZXh0IHg9IjE5MCIgeT0iMjU4IiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+REFURSDCtyBEQVRFVElNRTwvdGV4dD4KICA8dGV4dCB4PSIxOTAiIHk9IjI3OCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyI+Zm9ybWF0IEFBQUEtTU0tSko8L3RleHQ+CiAgPHRleHQgeD0iNDQwIiB5PSIyNTgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiMxNzE4MWYiPnVuIGpvdXIgcXVpIG4nZXhpc3RlIHBhczwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjI3OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+KDIwMjYtMDItMzEpPC90ZXh0PgogIDx0ZXh0IHg9IjY0MCIgeT0iMjU4IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5kYXRlX2RlYnV0LDwvdGV4dD4KICA8dGV4dCB4PSI2NDAiIHk9IjI3OCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzE3MTgxZiI+ZGF0ZV9oZXVyZTwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMjkwIiB3aWR0aD0iNzIwIiBoZWlnaHQ9IjU4IiBmaWxsPSIjZjNmM2VlIi8+CiAgPHRleHQgeD0iNTIiIHk9IjMyNCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiI+VnJhaSAvIGZhdXg8L3RleHQ+CiAgPHRleHQgeD0iMTkwIiB5PSIzMTYiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5CT09MRUFOPC90ZXh0PgogIDx0ZXh0IHg9IjE5MCIgeT0iMzM2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIj5zeW5vbnltZSBkZSBUSU5ZSU5UKDEpPC90ZXh0PgogIDx0ZXh0IHg9IjQ0MCIgeT0iMzE2IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5yaWVuIDogYWNjZXB0ZSBhdXNzaSA1PC90ZXh0PgogIDx0ZXh0IHg9IjY0MCIgeT0iMzE2IiBmb250LXNpemU9IjEzIiBmaWxsPSIjMTcxODFmIj5hY3RpZjwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iNTgiIHdpZHRoPSI3MjAiIGhlaWdodD0iMjkwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlNmU2ZTIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjQwIiB5PSIzNzgiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1ZjYzNmMiPkNob2lzaXIgbGUgdHlwZSwgYydlc3Qgw6ljcmlyZSB1bmUgcsOoZ2xlIDogY2UgcXVlIGxhIGNvbG9ubmUgYWNjZXB0ZXJhLCBldCBjZSBxdSdlbGxlIHJlZnVzZXJhLjwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iNDAyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjM2E0YmIzIj7DgCDDqXZpdGVyIDogRkxPQVQgcG91ciBkZSBsJ2FyZ2VudCDCtyBWQVJDSEFSKDI1NSkgcGFydG91dCDCtyB1bmUgZGF0ZSBzdG9ja8OpZSBjb21tZSBkdSB0ZXh0ZS48L3RleHQ+Cjwvc3ZnPgo=" style="width:100.0%" class="r-stretch"></section>
+<section id="entiers-refus-en-direct" class="slide level2 center">
+<h2>Entiers : refus en direct</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> d (n) <span class="kw">VALUES</span> (<span class="op">-</span><span class="dv">1</span>);   <span class="co">-- n : TINYINT UNSIGNED</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ERROR 1264 … Out of range value for column &#39;n&#39;</code></p>
+<ul>
+<li><code>UNSIGNED</code> : jamais de négatif pour un compteur</li>
+<li><code>TINYINT UNSIGNED</code> : 0 à 255, assez pour les points d’une story</li>
+</ul>
 </section>
-<section id="texte-varcharn-cest-une-règle" class="slide level2 center">
-<h2>Texte : <code>VARCHAR(n)</code>, c’est une règle</h2>
+<section id="texte-et-décimaux" class="slide level2 center">
+<h2>Texte et décimaux</h2>
 <ul>
 <li><code>nom VARCHAR(60)</code> : 60 caractères au plus</li>
-<li><code>TEXT</code> : descriptions, commentaires</li>
-<li>❌ <code>VARCHAR(255)</code> partout : la colonne ne documente plus rien</li>
-<li>Téléphone, NPA, n° AVS : du <strong>texte</strong></li>
+<li><code>TEXT</code> : description, commentaire</li>
+<li>Téléphone, NPA, n° AVS : du <strong>texte</strong>, jamais un nombre</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fl">0.1e0</span> <span class="op">+</span> <span class="fl">0.2e0</span>;   <span class="co">-- DOUBLE : 0.30000000000000004</span></span>
+<span id="cb2-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span>;       <span class="co">-- DECIMAL : 0.3, exact</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="décimaux-et-dates" class="slide level2 center">
-<h2>Décimaux et dates</h2>
+<section id="dates-et-booléens" class="slide level2 center">
+<h2>Dates et booléens</h2>
 <ul>
-<li><code>DECIMAL(4,1)</code> : exact — <code>estimation_h</code></li>
-<li><code>FLOAT</code> : <strong>approximation</strong> → jamais pour l’argent</li>
 <li><code>DATE</code> · <code>DATETIME</code> : jamais une date dans un <code>VARCHAR</code></li>
+<li><code>BOOLEAN</code> = <code>TINYINT(1)</code> : il accepte aussi <code>5</code></li>
+<li><code>DECIMAL(4,1)</code> : <code>2.75</code> devient <code>2.8</code> (arrondi, sans message)</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fl">0.1</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">=</span> <span class="fl">0.3</span>;   <span class="co">-- DECIMAL : 1 (vrai)</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>→ exercice 1 : la même chose en <code>FLOAT</code></p>
 </section>
-<section id="attention-aux-clés-étrangères" class="slide level2 center">
-<h2>Attention aux clés étrangères</h2>
+<section id="clé-étrangère-même-type" class="slide level2 center">
+<h2>Clé étrangère : même type</h2>
 <ul>
 <li><code>sprint.projet_id</code> contiendra des valeurs de <code>projet.id</code></li>
 <li>Même type, <strong>exactement</strong> : <code>INT UNSIGNED</code></li>
-<li>Sinon : le lien sera refusé en S08</li>
+<li>Sinon, le lien sera refusé en S08</li>
 </ul>
 </section>
 <section id="alter-table-modifier-sur-place" class="slide level2 center">
 <h2><code>ALTER TABLE</code> : modifier sur place</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">ADD</span> <span class="kw">COLUMN</span> date_note <span class="dt">DATE</span>;</span>
-<span id="cb2-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">MODIFY</span> <span class="kw">COLUMN</span> note <span class="dt">VARCHAR</span>(<span class="dv">100</span>);</span>
-<span id="cb2-3"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">DROP</span> <span class="kw">COLUMN</span> date_note;</span>
-<span id="cb2-4"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">DROP</span> <span class="kw">TABLE</span> brouillon;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">ADD</span> <span class="kw">COLUMN</span> date_note <span class="dt">DATE</span>;</span>
+<span id="cb3-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">RENAME</span> <span class="kw">COLUMN</span> note <span class="kw">TO</span> remarque;</span>
+<span id="cb3-3"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">MODIFY</span> <span class="kw">COLUMN</span> note <span class="dt">VARCHAR</span>(<span class="dv">10</span>);</span>
+<span id="cb3-4"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">DROP</span> <span class="kw">COLUMN</span> date_note;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Les données <strong>survivent</strong> (≠ rejeu du script)</li>
-<li>Un <code>ALTER</code> peut être refusé : <code>Data truncated</code></li>
-<li>Puis : on <strong>reporte</strong> la modification dans le script</li>
+<li>Les données <strong>survivent</strong> (contrairement au rejeu du script)</li>
+<li><code>DROP COLUMN</code> et <code>DROP TABLE</code> : effacement définitif</li>
 </ul>
 </section>
-<section id="postgresql-entre-en-scène" class="slide level2 center">
-<h2>PostgreSQL entre en scène</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">--profile</span> complet up <span class="at">-d</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="un-alter-refusé" class="slide level2 center">
+<h2>Un <code>ALTER</code> refusé</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> brouillon <span class="kw">MODIFY</span> <span class="kw">COLUMN</span> note <span class="dt">VARCHAR</span>(<span class="dv">10</span>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ERROR 1265 … Data truncated for column &#39;note&#39; at row 1</code></p>
 <ul>
-<li>Adminer : système <strong>PostgreSQL</strong>, serveur <code>postgres</code></li>
-<li>ou <strong>pgAdmin</strong> : <a href="http://localhost:5050" class="uri">http://localhost:5050</a></li>
-<li>Même modèle, autre SGBD, autre <strong>écriture</strong></li>
+<li>Une valeur plus longue existe : MariaDB refuse</li>
+<li>La table reste intacte : rien n’a été modifié</li>
 </ul>
 </section>
-<section id="sql-standard-ou-dialecte" class="slide level2 center">
-<h2>SQL standard ou dialecte ?</h2>
+<section id="rollback-le-ddl-ne-se-défait-pas" class="slide level2 center">
+<h2>Rollback : le DDL ne se défait pas</h2>
 <ul>
-<li><strong>Standard</strong> : <code>CREATE TABLE</code>, <code>VARCHAR</code>, <code>DATE</code>, <code>PRIMARY KEY</code></li>
-<li><strong>Dialecte</strong> : ce que chaque SGBD écrit à sa façon</li>
-<li>Porter un script = traduire les dialectes</li>
+<li><code>ROLLBACK</code> n’annule ni <code>CREATE</code>, ni <code>ALTER</code>, ni <code>DROP</code></li>
+<li>Ces commandes sont validées <strong>tout de suite</strong></li>
+<li>Le retour arrière passe donc par le <strong>script</strong> et l’historique Git</li>
 </ul>
 </section>
-<section id="les-traductions-principales" class="slide level2 center">
-<h2>Les traductions principales</h2>
-
-<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDQ3MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQwIiB5PSIyNCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiMxNzE4MWYiLz4KICA8dGV4dCB4PSIxOTAiIHk9IjQ5IiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5NYXJpYURCPC90ZXh0PgogIDxyZWN0IHg9IjQ2MCIgeT0iMjQiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjMmEzNzg3Ii8+CiAgPHRleHQgeD0iNjEwIiB5PSI0OSIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UG9zdGdyZVNRTDwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iODQiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjE5MCIgeT0iMTA4IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QVVUT19JTkNSRU1FTlQ8L3RleHQ+CiAgPGxpbmUgeDE9IjM1MCIgeTE9IjEwMyIgeDI9IjQ1MCIgeTI9IjEwMyIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxyZWN0IHg9IjQ2MCIgeT0iODQiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYTM3ODciIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjYxMCIgeT0iMTA4IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+R0VORVJBVEVEIEFMV0FZUyBBUyBJREVOVElUWTwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMTMyIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxOTAiIHk9IjE1NiIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklOVCBVTlNJR05FRDwvdGV4dD4KICA8bGluZSB4MT0iMzUwIiB5MT0iMTUxIiB4Mj0iNDUwIiB5Mj0iMTUxIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmbGVjaGUpIi8+CiAgPHJlY3QgeD0iNDYwIiB5PSIxMzIiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYTM3ODciIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjYxMCIgeT0iMTU2IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SU5URUdFUjwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMTgwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxOTAiIHk9IjIwNCIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRJTllJTlQgVU5TSUdORUQ8L3RleHQ+CiAgPGxpbmUgeDE9IjM1MCIgeTE9IjE5OSIgeDI9IjQ1MCIgeTI9IjE5OSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxyZWN0IHg9IjQ2MCIgeT0iMTgwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmEzNzg3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2MTAiIHk9IjIwNCIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNNQUxMSU5UPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSIyMjgiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjE5MCIgeT0iMjUyIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+REFURVRJTUU8L3RleHQ+CiAgPGxpbmUgeDE9IjM1MCIgeTE9IjI0NyIgeDI9IjQ1MCIgeTI9IjI0NyIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxyZWN0IHg9IjQ2MCIgeT0iMjI4IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmEzNzg3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2MTAiIHk9IjI1MiIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlRJTUVTVEFNUDwvdGV4dD4KICA8cmVjdCB4PSI0MCIgeT0iMjc2IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxOTAiIHk9IjMwMCIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlVTRSBzcHJpbnRib2FyZDs8L3RleHQ+CiAgPGxpbmUgeDE9IjM1MCIgeTE9IjI5NSIgeDI9IjQ1MCIgeTI9IjI5NSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxyZWN0IHg9IjQ2MCIgeT0iMjc2IiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmEzNzg3IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI2MTAiIHk9IjMwMCIgZm9udC1zaXplPSIxNCIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlxjb25uZWN0IHNwcmludGJvYXJkPC90ZXh0PgogIDxyZWN0IHg9IjQwIiB5PSIzMjQiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjE5MCIgeT0iMzQ4IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0hBUkFDVEVSIFNFVCB1dGY4bWI0IOKApjwvdGV4dD4KICA8bGluZSB4MT0iMzUwIiB5MT0iMzQzIiB4Mj0iNDUwIiB5Mj0iMzQzIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmbGVjaGUpIi8+CiAgPHJlY3QgeD0iNDYwIiB5PSIzMjQiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYTM3ODciIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjYxMCIgeT0iMzQ4IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KGludXRpbGUgOiBVVEYtOCBwYXIgZMOpZmF1dCk8L3RleHQ+CiAgPHJlY3QgeD0iNDAiIHk9IjM3MiIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzOCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iMTkwIiB5PSIzOTYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmaWxsPSIjMTcxODFmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5gbm9tYCAoYWNjZW50IGdyYXZlKTwvdGV4dD4KICA8bGluZSB4MT0iMzUwIiB5MT0iMzkxIiB4Mj0iNDUwIiB5Mj0iMzkxIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmbGVjaGUpIi8+CiAgPHJlY3QgeD0iNDYwIiB5PSIzNzIiIHdpZHRoPSIzMDAiIGhlaWdodD0iMzgiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMyYTM3ODciIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjYxMCIgeT0iMzk2IiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Im5vbSIgb3Ugc2ltcGxlbWVudCBub208L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjQ0MCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+TGUgbW9kw6hsZSBuZSBjaGFuZ2UgcGFzIDogc2V1bGVzIGwnw6ljcml0dXJlIGV0IHF1ZWxxdWVzIHR5cGVzIGNoYW5nZW50LiBDJ2VzdCBjZSBxdSdvbiBhcHBlbGxlIHVuIGRpYWxlY3RlLjwvdGV4dD4KPC9zdmc+Cg==" style="width:100.0%" class="r-stretch"></section>
-<section id="exécuter-et-un-piège" class="slide level2 center">
-<h2>Exécuter, et un piège</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-i</span> m164-postgres psql <span class="at">-U</span> apprenti <span class="at">-d</span> postgres <span class="op">&lt;</span> sprintboard-pg.sql</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>On se connecte à <code>postgres</code>, pas à la base qu’on supprime</li>
-<li><code>being accessed by other users</code> : fermez Adminer ou <code>WITH (FORCE)</code></li>
-</ul>
+<section id="point-de-sauvegarde-le-commit" class="slide level2 center">
+<h2>Point de sauvegarde : le commit</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add travaux</span>
+<span id="cb5-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;S06 : avant ALTER&quot;</span>     <span class="co"># le point de sauvegarde</span></span>
+<span id="cb5-3"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                     <span class="co"># repérer son identifiant</span></span>
+<span id="cb5-4"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span>3a91c2e travaux/sprintboard.sql</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Puis rejouez le script : la structure revient à son état connu.</p>
 </section>
-<section id="à-vous-cinq-exercices" class="slide level2 flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
-<h2>À vous : cinq exercices</h2>
+<section id="la-règle-de-conduite" class="slide level2 center">
+<h2>La règle de conduite</h2>
 <ol type="1">
-<li>🔹 Le piège du FLOAT</li>
-<li>🔹 <code>sprint</code> et <code>epic</code></li>
-<li>🔸 <code>user_story</code> et <code>tache</code></li>
-<li>🔸 <code>commentaire</code> et <code>ALTER TABLE</code></li>
-<li>🔺 Porter le script sur PostgreSQL</li>
+<li><strong>Sauvegarder</strong> : un commit avant toute modification</li>
+<li><strong>Tester</strong> : l’<code>ALTER</code> sur une table jetable</li>
+<li><strong>Reporter</strong> : la modification entre dans le script</li>
+<li><strong>Rejouer</strong> : si le résultat ne convient pas, on restaure le fichier</li>
 </ol>
 </section>
-<section id="à-retenir" class="slide level2 center">
-<h2>À retenir</h2>
+<section id="les-nouvelles-tables" class="slide level2 center">
+<h2>Les nouvelles tables</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> tache (</span>
+<span id="cb6-2"><a href aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>              <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb6-3"><a href aria-hidden="true" tabindex="-1"></a>    story_id        <span class="dt">INT</span> UNSIGNED,</span>
+<span id="cb6-4"><a href aria-hidden="true" tabindex="-1"></a>    tache_parent_id <span class="dt">INT</span> UNSIGNED,</span>
+<span id="cb6-5"><a href aria-hidden="true" tabindex="-1"></a>    titre           <span class="dt">VARCHAR</span>(<span class="dv">150</span>),</span>
+<span id="cb6-6"><a href aria-hidden="true" tabindex="-1"></a>    estimation_h    <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">1</span>),</span>
+<span id="cb6-7"><a href aria-hidden="true" tabindex="-1"></a>    statut          <span class="dt">VARCHAR</span>(<span class="dv">10</span>),</span>
+<span id="cb6-8"><a href aria-hidden="true" tabindex="-1"></a>    assigne_a       <span class="dt">INT</span> UNSIGNED</span>
+<span id="cb6-9"><a href aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Le <strong>type</strong> est une règle ; <code>INT UNSIGNED</code> pour les clés</li>
-<li><code>ALTER TABLE</code> garde les données ; on reporte dans le script</li>
-<li>Standard = portable ; dialecte = à traduire</li>
-<li><code>git add</code>, <code>git commit</code>, <code>git push</code> : vos <strong>deux</strong> scripts</li>
+<li><code>estimation_h</code> : exacte, <code>2.5</code> heures</li>
+<li>Pas encore de liens ni de règles : sessions 7 à 9</li>
 </ul>
+</section>
+<section id="synthèse" class="slide level2 center">
+<h2>Synthèse</h2>
+<ul>
+<li>Un <strong>type</strong> est une règle : il refuse et il arrondit</li>
+<li><code>DECIMAL</code> pour les nombres exacts, jamais <code>FLOAT</code> pour l’argent</li>
+<li><code>ALTER TABLE</code> garde les données ; <code>DROP</code> les efface</li>
+<li>Le retour arrière : le <strong>commit</strong>, puis le <strong>script</strong></li>
+</ul>
+</section>
+<section id="à-vous-6-exercices" class="slide level2 indigo flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
+<h2>À vous : 6 exercices</h2>
+<ol type="1">
+<li>Le piège des décimaux</li>
+<li>Les tables <code>sprint</code> et <code>epic</code></li>
+<li>Les tables <code>user_story</code> et <code>tache</code></li>
+<li>La table <code>commentaire</code>, puis <code>ALTER</code> sur une table jetable</li>
+<li>Un <code>ALTER</code> refusé, et le point de sauvegarde</li>
+<li>Défi : dimensionner une table de temps</li>
+</ol>
 </section>
 <section id="la-suite" class="slide level2 dark center" data-background-gradient="radial-gradient(1100px 520px at 18% -8%, #1d1f27, transparent 60%), linear-gradient(#14151b, #14151b)">
 <h2>La suite</h2>
 <ul>
-<li>S07 : les <strong>contraintes</strong> <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code></li>
-<li>Des règles que le SGBD fera respecter <strong>à votre place</strong></li>
-<li>Gardez vos 7 tables : on les rend plus strictes</li>
+<li>S07 : les contraintes <code>NOT NULL</code>, <code>UNIQUE</code>, <code>DEFAULT</code></li>
+<li>Des règles que la base fera respecter <strong>à votre place</strong></li>
+<li>Gardez vos sept tables : on les rend plus strictes</li>
 </ul>
 
 </section>

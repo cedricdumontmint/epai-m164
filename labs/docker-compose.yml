@@ -17,7 +17,7 @@ services:
       - ./memento:/memento:ro          # jeu d'essai du mémento SQL (voir memento/)
 
   postgres:
-    # Service optionnel, utilisé dès la S06 :
+    # Service optionnel, utilisé dès la S08 :
     #   docker compose --profile complet up -d
     profiles: ["complet"]
     image: postgres:17

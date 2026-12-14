@@ -3,7 +3,7 @@
 MariaDB 11.4 et Adminer (interface web). La base de démonstration `ecole` est
 préchargée ; vous créerez vous-même la base `sprintboard`, le fil rouge du
 cours. PostgreSQL 17 et son client graphique **pgAdmin** sont en réserve (profil
-`complet`) : facultatifs dès la S01 (exercices optionnels), utilisés dès la S06.
+`complet`) : facultatifs dès la S01 (exercices optionnels), utilisés dès la S08.
 
 ```bash
 docker compose up -d     # démarrer MariaDB + Adminer (dès la S01)
@@ -12,7 +12,7 @@ docker compose down      # arrêter (les données persistent)
 docker compose down -v   # réinitialiser complètement (efface TOUT, recharge ecole)
 ```
 
-Pour ajouter PostgreSQL et pgAdmin (exercices optionnels de S01-S02, puis dès la S06) :
+Pour ajouter PostgreSQL et pgAdmin (exercices optionnels de S01-S02, puis dès la S08) :
 
 ```bash
 docker compose --profile complet up -d       # démarrer les quatre services
@@ -27,7 +27,7 @@ Sans `--profile complet`, `stop` et `down` ne concernent que MariaDB et Adminer.
 |---------|-------|-------------|--------------|
 | Adminer | <http://localhost:8080> | `apprenti` | `m164lab` |
 | MariaDB | `localhost:3306` | `apprenti` | `m164lab` |
-| PostgreSQL (facultatif, dès S06) | `localhost:5432` | `apprenti` | `m164lab` |
+| PostgreSQL (facultatif, dès S08) | `localhost:5432` | `apprenti` | `m164lab` |
 | pgAdmin (client de PostgreSQL) | <http://localhost:5050> | aucun (mode local) | `m164lab` à l'ouverture du serveur |
 
 Dans Adminer : système **MySQL / MariaDB** (ou **PostgreSQL**), serveur

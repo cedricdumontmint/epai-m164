@@ -12,12 +12,12 @@ CREATE DATABASE sprintboard CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE sprintboard;
 
 -- ------------------------------------------------------------
--- Table membre   (exercice 2)
+-- Table membre   (exercice 4)
 -- ------------------------------------------------------------
 -- À vous d'écrire le CREATE TABLE.
 
 
 -- ------------------------------------------------------------
--- Table projet   (exercice 3)
+-- Table projet   (exercice 5)
 -- ------------------------------------------------------------
 -- À vous d'écrire le CREATE TABLE.

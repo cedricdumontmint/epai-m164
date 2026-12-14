@@ -1078,73 +1078,73 @@ m164 — Créer des bases de données et y insérer des données
 <li>créer et supprimer une base en SQL</li>
 <li>écrire un <code>CREATE TABLE</code> (types, clé primaire, numéro automatique)</li>
 <li>tenir un script rejouable <code>sprintboard.sql</code> et lire une erreur</li>
+<li>revenir en arrière : rollback et point de sauvegarde</li>
 <li>sauvegarder votre script dans votre dépôt GitHub</li>
-</ul>
-</section>
-<section id="doù-on-part" class="slide level2 center">
-<h2>D’où on part</h2>
-<ul>
-<li><code>git pull</code> : récupérez les documents du jour</li>
-<li>S04 : vous avez lu le modèle de SprintBoard</li>
-<li>Aujourd’hui, vous l’écrivez en SQL : <code>membre</code>, puis <code>projet</code></li>
-<li>DDL = définir la structure (<code>CREATE</code>, <code>DROP</code>). Les données viennent en S11, les requêtes en S15</li>
 </ul>
 </section>
 <section id="créer-une-base" class="slide level2 center">
 <h2>Créer une base</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">DROP</span> <span class="kw">DATABASE</span> <span class="cf">IF</span> <span class="kw">EXISTS</span> sprintboard;</span>
-<span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> sprintboard</span>
-<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a>    <span class="dt">CHARACTER</span> <span class="kw">SET</span> utf8mb4 COLLATE utf8mb4_unicode_ci;</span>
-<span id="cb1-4"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> sprintboard;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">DATABASE</span> sprintboard <span class="dt">CHARACTER</span> <span class="kw">SET</span> utf8mb4 COLLATE utf8mb4_unicode_ci;</span>
+<span id="cb1-3"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">USE</span> sprintboard;</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><code>DROP</code> efface la base et ses données, sans corbeille</li>
-<li><code>utf8mb4</code> : accents et émojis. <code>USE</code> : choisir la base de travail</li>
+<li><code>DROP DATABASE</code> efface la base et ses données, sans corbeille</li>
+<li><code>utf8mb4</code> garde les accents : Brülhart, Élodie</li>
+<li><code>USE</code> choisit la base de travail</li>
 </ul>
 </section>
 <section id="anatomie-dun-create-table" class="slide level2 center">
 <h2>Anatomie d’un <code>CREATE TABLE</code></h2>
 
 <img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDQ0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8IS0tIEJsb2MgZGUgY29kZSAtLT4KICA8cmVjdCB4PSI0MCIgeT0iMzAiIHdpZHRoPSI3MjAiIGhlaWdodD0iMjA2IiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjNWY2MzZjIiBzdHJva2Utd2lkdGg9IjIiLz4KCiAgPGcgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMTUiIGZpbGw9IiMxNzE4MWYiPgogICAgPCEtLSBsaWduZSAxIC0tPgogICAgPHRleHQgeD0iNzAiIHk9IjcwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5DUkVBVEUgVEFCTEU8L3RleHQ+CiAgICA8dGV4dCB4PSIxOTYiIHk9IjcwIj5tZW1icmU8L3RleHQ+CiAgICA8dGV4dCB4PSIyNjgiIHk9IjcwIj4oPC90ZXh0PgogICAgPCEtLSBsaWduZSAyIC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxMDIiPmlkPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxMDIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPklOVCBVTlNJR05FRDwvdGV4dD4KICAgIDx0ZXh0IHg9IjM1MiIgeT0iMTAyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5BVVRPX0lOQ1JFTUVOVCBQUklNQVJZIEtFWTwvdGV4dD4KICAgIDx0ZXh0IHg9IjU4NiIgeT0iMTAyIj4sPC90ZXh0PgogICAgPCEtLSBsaWduZSAzIC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxMzQiPm5vbTwvdGV4dD4KICAgIDx0ZXh0IHg9IjIyNiIgeT0iMTM0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTcxODFmIj5WQVJDSEFSKDYwKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMyNiIgeT0iMTM0Ij4sPC90ZXh0PgogICAgPCEtLSBsaWduZSA0IC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxNjYiPmVtYWlsPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxNjYiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPlZBUkNIQVIoMTIwKTwvdGV4dD4KICAgIDx0ZXh0IHg9IjMzNyIgeT0iMTY2Ij4sPC90ZXh0PgogICAgPCEtLSBsaWduZSA1IC0tPgogICAgPHRleHQgeD0iMTAwIiB5PSIxOTgiPmRhdGVfZW50cmVlPC90ZXh0PgogICAgPHRleHQgeD0iMjI2IiB5PSIxOTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkRBVEU8L3RleHQ+CiAgICA8IS0tIGxpZ25lIDYgLS0+CiAgICAgIDwvZz4KICA8dGV4dCB4PSI3MCIgeT0iMjE2IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxNSIgZmlsbD0iIzE3MTgxZiI+KTs8L3RleHQ+CgogIDwhLS0gUGFzdGlsbGVzIG51bcOpcm90w6llcyAtLT4KICA8ZyBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjY1IiByPSIxMyIgZmlsbD0iIzJhMzc4NyIvPjx0ZXh0IHg9IjcyNiIgeT0iNzAiPjE8L3RleHQ+CiAgICA8Y2lyY2xlIGN4PSI3MjYiIGN5PSI5NyIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjEwMiI+MjwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjEyOSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjEzNCI+MzwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjE2MSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjE2NiI+NDwvdGV4dD4KICAgIDxjaXJjbGUgY3g9IjcyNiIgY3k9IjIxMSIgcj0iMTMiIGZpbGw9IiMyYTM3ODciLz48dGV4dCB4PSI3MjYiIHk9IjIxNiI+NTwvdGV4dD4KICA8L2c+CgogIDwhLS0gTMOpZ2VuZGUgLS0+CiAgPGcgZm9udC1zaXplPSIxNCIgZmlsbD0iIzE3MTgxZiI+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjI2NiIgcj0iMTEiIGZpbGw9IiMyYTM3ODciLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iMzAwIiByPSIxMSIgZmlsbD0iIzJhMzc4NyIvPgogICAgPGNpcmNsZSBjeD0iNjQiIGN5PSIzMzQiIHI9IjExIiBmaWxsPSIjMmEzNzg3Ii8+CiAgICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjM2OCIgcj0iMTEiIGZpbGw9IiMyYTM3ODciLz4KICAgIDxjaXJjbGUgY3g9IjY0IiBjeT0iNDAyIiByPSIxMSIgZmlsbD0iIzJhMzc4NyIvPgogICAgPGcgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICAgIDx0ZXh0IHg9IjY0IiB5PSIyNzEiPjE8L3RleHQ+PHRleHQgeD0iNjQiIHk9IjMwNSI+MjwvdGV4dD48dGV4dCB4PSI2NCIgeT0iMzM5Ij4zPC90ZXh0PgogICAgICA8dGV4dCB4PSI2NCIgeT0iMzczIj40PC90ZXh0Pjx0ZXh0IHg9IjY0IiB5PSI0MDciPjU8L3RleHQ+CiAgICA8L2c+CiAgICA8dGV4dCB4PSI4OCIgeT0iMjcxIj5DUkVBVEUgVEFCTEUsIHB1aXMgbGUgbm9tIGRlIGxhIHRhYmxlLCBwdWlzIHVuZSBwYXJlbnRow6hzZSBvdXZyYW50ZTwvdGV4dD4KICAgIDx0ZXh0IHg9Ijg4IiB5PSIzMDUiPnVuZSBjb2xvbm5lIHBhciBsaWduZSA6IHNvbiBub20sIHNvbiB0eXBlLCBzZXMgb3B0aW9ucyDDqXZlbnR1ZWxsZXM8L3RleHQ+CiAgICA8dGV4dCB4PSI4OCIgeT0iMzM5Ij5sZSB0eXBlIGRpdCBsYSBuYXR1cmUgZGUgbGEgZG9ubsOpZSA6IFZBUkNIQVIoNjApID0gdGV4dGUgZGUgNjAgY2FyYWN0w6hyZXMgYXUgcGx1czwvdGV4dD4KICAgIDx0ZXh0IHg9Ijg4IiB5PSIzNzMiPnVuZSB2aXJndWxlIHPDqXBhcmUgbGVzIGNvbG9ubmVzLCBtYWlzIGlsIG4neSBlbiBhIHBhcyBhcHLDqHMgbGEgZGVybmnDqHJlPC90ZXh0PgogICAgPHRleHQgeD0iODgiIHk9IjQwNyI+wqsgKTsgwrsgZmVybWUgbGEgbGlzdGUgZXQgdGVybWluZSBsJ2luc3RydWN0aW9uIChsZSBwb2ludC12aXJndWxlIGVzdCBvYmxpZ2F0b2lyZSk8L3RleHQ+CiAgPC9nPgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
-<section id="les-mots-à-connaître" class="slide level2 center">
-<h2>Les mots à connaître</h2>
+<section id="un-exemple-complet-membre" class="slide level2 center">
+<h2>Un exemple complet : <code>membre</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> membre (</span>
+<span id="cb2-2"><a href aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span>          <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb2-3"><a href aria-hidden="true" tabindex="-1"></a>    nom         <span class="dt">VARCHAR</span>(<span class="dv">60</span>),</span>
+<span id="cb2-4"><a href aria-hidden="true" tabindex="-1"></a>    actif       <span class="dt">BOOLEAN</span></span>
+<span id="cb2-5"><a href aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>id</code> : un numéro que MariaDB attribue seule (1, 2, 3…)</li>
+<li><code>nom</code> : du texte, 60 caractères au plus</li>
+<li><code>actif</code> : vrai ou faux</li>
+</ul>
+</section>
+<section id="les-types-avec-des-exemples" class="slide level2 center">
+<h2>Les types, avec des exemples</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Mot</th>
-<th>Sens</th>
-<th>Exemple</th>
+<th>Type</th>
+<th>Exemple de valeur</th>
+<th>Usage SprintBoard</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>INT UNSIGNED</code></td>
-<td>entier positif</td>
+<td><code>12</code></td>
 <td><code>id</code></td>
 </tr>
 <tr class="even">
 <td><code>VARCHAR(n)</code></td>
-<td>texte de n caractères au plus</td>
-<td><code>nom VARCHAR(60)</code></td>
+<td><code>&#39;Overney&#39;</code></td>
+<td><code>nom</code>, <code>email</code></td>
 </tr>
 <tr class="odd">
 <td><code>TEXT</code></td>
-<td>texte long</td>
+<td>un paragraphe</td>
 <td><code>description</code></td>
 </tr>
 <tr class="even">
 <td><code>DATE</code></td>
-<td>une date</td>
+<td><code>&#39;2026-09-07&#39;</code></td>
 <td><code>date_debut</code></td>
 </tr>
 <tr class="odd">
 <td><code>BOOLEAN</code></td>
-<td>vrai ou faux</td>
+<td><code>TRUE</code></td>
 <td><code>actif</code></td>
-</tr>
-<tr class="even">
-<td><code>AUTO_INCREMENT PRIMARY KEY</code></td>
-<td>clé numérotée automatiquement</td>
-<td><code>id</code></td>
 </tr>
 </tbody>
 </table>
@@ -1153,91 +1153,123 @@ m164 — Créer des bases de données et y insérer des données
 <section id="le-script-rejouable" class="slide level2 center">
 <h2>Le script rejouable</h2>
 
-<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJmbGVjaGVBbWJyZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzNhNGJiMyIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJvw650ZXMgZHUgY3ljbGUgLS0+CiAgPGcgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3MTgxZiI+CiAgICA8cmVjdCB4PSI0MCIgIHk9IjcwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSIxMTUiIHk9IjEwNCIgZm9udC13ZWlnaHQ9IjYwMCI+MS4gw4lkaXRlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjExNSIgeT0iMTMwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiI+c3ByaW50Ym9hcmQuc3FsPC90ZXh0PgogICAgPHRleHQgeD0iMTE1IiB5PSIxNTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1ZjYzNmMiPmRhbnMgdm90cmUgw6lkaXRldXI8L3RleHQ+CgogICAgPHJlY3QgeD0iMjMwIiB5PSI3MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iMzA1IiB5PSIxMDQiIGZvbnQtd2VpZ2h0PSI2MDAiPjIuIFJlam91ZXI8L3RleHQ+CiAgICA8dGV4dCB4PSIzMDUiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+dG91dCBsZSBzY3JpcHQsPC90ZXh0PgogICAgPHRleHQgeD0iMzA1IiB5PSIxNTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1ZjYzNmMiPmRlIHrDqXJvPC90ZXh0PgoKICAgIDxyZWN0IHg9IjQyMCIgeT0iNzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ5NSIgeT0iMTA0IiBmb250LXdlaWdodD0iNjAwIj4zLiBWw6lyaWZpZXI8L3RleHQ+CiAgICA8dGV4dCB4PSI0OTUiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+c3RydWN0dXJlIGRlcyB0YWJsZXM8L3RleHQ+CiAgICA8dGV4dCB4PSI0OTUiIHk9IjE1MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+ZGFucyBBZG1pbmVyPC90ZXh0PgoKICAgIDxyZWN0IHg9IjYxMCIgeT0iNzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmEzNzg3IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTA0IiBmb250LXdlaWdodD0iNjAwIj40LiBTYXV2ZWdhcmRlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTMwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzJhMzc4NyI+Z2l0IGNvbW1pdDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTUyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNWY2MzZjIj5wdWlzIGdpdCBwdXNoPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBGbMOoY2hlcyBkdSBjeWNsZSAtLT4KICA8bGluZSB4MT0iMTkwIiB5MT0iMTIwIiB4Mj0iMjI2IiB5Mj0iMTIwIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmbGVjaGUpIi8+CiAgPGxpbmUgeDE9IjM4MCIgeTE9IjEyMCIgeDI9IjQxNiIgeTI9IjEyMCIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxsaW5lIHgxPSI1NzAiIHkxPSIxMjAiIHgyPSI2MDYiIHkyPSIxMjAiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KCiAgPCEtLSBSZXRvdXIgZW4gY2FzIGQnZXJyZXVyIDogb24gY29ycmlnZSBsZSBzY3JpcHQgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iNDk1LDE3MCA0OTUsMjMwIDExNSwyMzAgMTE1LDE3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2E0YmIzIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlQW1icmUpIi8+CiAgPHRleHQgeD0iMzA1IiB5PSIyNTYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMzYTRiYjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmVycmV1ciBvdSBvdWJsaSA/IE9uIG5lIHLDqXBhcmUgcGFzIGxhIGJhc2UgOiBvbiBjb3JyaWdlIGxlIHNjcmlwdDwvdGV4dD4KCiAgPCEtLSBUaXRyZSBldCBsw6lnZW5kZSAtLT4KICA8dGV4dCB4PSI0MCIgeT0iNDQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkxlIHNjcmlwdCByZWpvdWFibGU8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjMyMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+TGUgc2NyaXB0IHJlY29uc3RydWl0IHRvdXRlIGxhIGJhc2UgOiBjZSBxdSdvbiBhIHNhaXNpIMOgIGxhIG1haW4gZGFucyBsZXMgdGFibGVzIGRpc3BhcmHDrnQgw6AgY2hhcXVlIHJlamV1LjwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iMzQyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMWU5ZTU4Ij5MZXMgZG9ubsOpZXMgcmV2aWVuZHJvbnQsIGVsbGVzIGF1c3NpLCBwYXIgc2NyaXB0IOKAlCBkw6hzIGxhIHNlc3Npb24gMTEuPC90ZXh0Pgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
-<section id="pourquoi-un-script" class="slide level2 center">
-<h2>Pourquoi un script ?</h2>
-<ul>
-<li>Reproductible : même résultat chez toute la classe</li>
-<li>Versionnable : Git garde chaque étape</li>
-<li>Testable : le rejouer, c’est vérifier qu’il tient debout</li>
-<li>Attention : un rejeu efface tout, données comprises. Une retouche à la souris disparaît</li>
+<img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJmbGVjaGVBbWJyZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzNhNGJiMyIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIEJvw650ZXMgZHUgY3ljbGUgLS0+CiAgPGcgZm9udC1zaXplPSIxNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzE3MTgxZiI+CiAgICA8cmVjdCB4PSI0MCIgIHk9IjcwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwMCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8dGV4dCB4PSIxMTUiIHk9IjEwNCIgZm9udC13ZWlnaHQ9IjYwMCI+MS4gw4lkaXRlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjExNSIgeT0iMTMwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzE3MTgxZiI+c3ByaW50Ym9hcmQuc3FsPC90ZXh0PgogICAgPHRleHQgeD0iMTE1IiB5PSIxNTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1ZjYzNmMiPmRhbnMgdm90cmUgw6lkaXRldXI8L3RleHQ+CgogICAgPHJlY3QgeD0iMjMwIiB5PSI3MCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPHRleHQgeD0iMzA1IiB5PSIxMDQiIGZvbnQtd2VpZ2h0PSI2MDAiPjIuIFJlam91ZXI8L3RleHQ+CiAgICA8dGV4dCB4PSIzMDUiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+dG91dCBsZSBzY3JpcHQsPC90ZXh0PgogICAgPHRleHQgeD0iMzA1IiB5PSIxNTIiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM1ZjYzNmMiPmRlIHrDqXJvPC90ZXh0PgoKICAgIDxyZWN0IHg9IjQyMCIgeT0iNzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI2YzZjNlZSIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjQ5NSIgeT0iMTA0IiBmb250LXdlaWdodD0iNjAwIj4zLiBWw6lyaWZpZXI8L3RleHQ+CiAgICA8dGV4dCB4PSI0OTUiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+c3RydWN0dXJlIGRlcyB0YWJsZXM8L3RleHQ+CiAgICA8dGV4dCB4PSI0OTUiIHk9IjE1MiIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+ZGFucyBBZG1pbmVyPC90ZXh0PgoKICAgIDxyZWN0IHg9IjYxMCIgeT0iNzAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTAwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMmEzNzg3IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTA0IiBmb250LXdlaWdodD0iNjAwIj40LiBTYXV2ZWdhcmRlcjwvdGV4dD4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTMwIiBmb250LXNpemU9IjEzIiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZmlsbD0iIzJhMzc4NyI+Z2l0IGNvbW1pdDwvdGV4dD4KICAgIDx0ZXh0IHg9IjY4NSIgeT0iMTUyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjNWY2MzZjIj5wdWlzIGdpdCBwdXNoPC90ZXh0PgogIDwvZz4KCiAgPCEtLSBGbMOoY2hlcyBkdSBjeWNsZSAtLT4KICA8bGluZSB4MT0iMTkwIiB5MT0iMTIwIiB4Mj0iMjI2IiB5Mj0iMTIwIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmbGVjaGUpIi8+CiAgPGxpbmUgeDE9IjM4MCIgeTE9IjEyMCIgeDI9IjQxNiIgeTI9IjEyMCIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlKSIvPgogIDxsaW5lIHgxPSI1NzAiIHkxPSIxMjAiIHgyPSI2MDYiIHkyPSIxMjAiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KCiAgPCEtLSBSZXRvdXIgZW4gY2FzIGQnZXJyZXVyIDogb24gY29ycmlnZSBsZSBzY3JpcHQgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iNDk1LDE3MCA0OTUsMjMwIDExNSwyMzAgMTE1LDE3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2E0YmIzIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmxlY2hlQW1icmUpIi8+CiAgPHRleHQgeD0iMzA1IiB5PSIyNTYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMzYTRiYjMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmVycmV1ciBvdSBvdWJsaSA/IE9uIG5lIHLDqXBhcmUgcGFzIGxhIGJhc2UgOiBvbiBjb3JyaWdlIGxlIHNjcmlwdDwvdGV4dD4KCiAgPCEtLSBUaXRyZSBldCBsw6lnZW5kZSAtLT4KICA8dGV4dCB4PSI0MCIgeT0iNDQiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiPkxlIHNjcmlwdCByZWpvdWFibGU8L3RleHQ+CiAgPHRleHQgeD0iNDAiIHk9IjMyMCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+TGUgc2NyaXB0IHJlY29uc3RydWl0IHRvdXRlIGxhIGJhc2UgOiBjZSBxdSdvbiBhIHNhaXNpIMOgIGxhIG1haW4gZGFucyBsZXMgdGFibGVzIGRpc3BhcmHDrnQgw6AgY2hhcXVlIHJlamV1LjwvdGV4dD4KICA8dGV4dCB4PSI0MCIgeT0iMzQyIiBmb250LXNpemU9IjEzIiBmaWxsPSIjMWU5ZTU4Ij5MZXMgZG9ubsOpZXMgcmV2aWVuZHJvbnQsIGVsbGVzIGF1c3NpLCBwYXIgc2NyaXB0IOKAlCBkw6hzIGxhIHNlc3Npb24gMTEuPC90ZXh0Pgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"><ul>
+<li>Reproductible, versionnable, testable</li>
+<li>Attention : un rejeu efface tout, données comprises</li>
 </ul>
 </section>
 <section id="exécuter-un-script" class="slide level2 center">
 <h2>Exécuter un script</h2>
 <ul>
-<li>Adminer : Commande SQL, puis Exécuter le fichier</li>
+<li>Adminer : <em>Commande SQL</em>, puis <em>Exécuter le fichier</em></li>
 <li>Terminal (Linux, macOS, Git Bash) :</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-i</span> m164-mariadb mariadb <span class="at">-uapprenti</span> <span class="at">-pm164lab</span> <span class="op">&lt;</span> sprintboard.sql</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> exec <span class="at">-i</span> m164-mariadb mariadb <span class="at">-uapprenti</span> <span class="at">-pm164lab</span> <span class="op">&lt;</span> sprintboard.sql</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="lire-une-erreur-un-exemple" class="slide level2 center">
 <h2>Lire une erreur : un exemple</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> membre (</span>
-<span id="cb3-2"><a href aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
-<span id="cb3-3"><a href aria-hidden="true" tabindex="-1"></a>    nom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
-<span id="cb3-4"><a href aria-hidden="true" tabindex="-1"></a>    prenom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
-<span id="cb3-5"><a href aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>ERROR 1064 … near &#39;prenom VARCHAR(60)&#39; at line 4</code></p>
-<p>La virgule manque à la fin de la ligne 3 : MariaDB s’arrête sur la ligne suivante.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> membre (</span>
+<span id="cb4-2"><a href aria-hidden="true" tabindex="-1"></a>    <span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb4-3"><a href aria-hidden="true" tabindex="-1"></a>    nom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
+<span id="cb4-4"><a href aria-hidden="true" tabindex="-1"></a>    prenom <span class="dt">VARCHAR</span>(<span class="dv">60</span>)</span>
+<span id="cb4-5"><a href aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ERROR 1064 … near &#39;VARCHAR(60)&#39; at line 1</code></p>
+<p>La virgule manque après <code>nom VARCHAR(60)</code> : MariaDB bute juste après. <code>at line 1</code> = où commence le <code>CREATE TABLE</code>, pas la faute.</p>
 </section>
 <section id="les-erreurs-du-jour" class="slide level2 center">
 <h2>Les erreurs du jour</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Numéro</th>
+<th>Cause fréquente</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1046</td>
+<td><code>USE</code> oublié</td>
+<td><code>USE sprintboard;</code></td>
+</tr>
+<tr class="even">
+<td>1064</td>
+<td>virgule oubliée ou en trop</td>
+<td>ajouter ou retirer</td>
+</tr>
+<tr class="odd">
+<td>1075</td>
+<td><code>AUTO_INCREMENT</code> sans <code>PRIMARY KEY</code></td>
+<td>ajouter <code>PRIMARY KEY</code></td>
+</tr>
+<tr class="even">
+<td>1050</td>
+<td>table déjà créée</td>
+<td>rejouer tout le script</td>
+</tr>
+</tbody>
+</table>
+<p>La faute est souvent juste <strong>avant</strong> l’extrait cité.</p>
+</section>
+<section id="rollback-le-ddl-ne-se-défait-pas" class="slide level2 center">
+<h2>Rollback : le DDL ne se défait pas</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">START</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb5-2"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> essai (<span class="kw">id</span> <span class="dt">INT</span> UNSIGNED AUTO_INCREMENT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>, x <span class="dt">INT</span>);</span>
+<span id="cb5-3"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> essai (x) <span class="kw">VALUES</span> (<span class="dv">1</span>);</span>
+<span id="cb5-4"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">ROLLBACK</span>;</span>
+<span id="cb5-5"><a href aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> essai;   <span class="co">-- 1 : rien n&#39;a été annulé</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>1046 : <code>USE</code> oublié</li>
-<li>1064 : syntaxe, souvent une virgule oubliée ou en trop</li>
-<li>1075 : <code>AUTO_INCREMENT</code> sans <code>PRIMARY KEY</code></li>
-<li>La faute est avant l’extrait cité, souvent à la ligne précédente</li>
+<li><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code> sont validés <strong>tout de suite</strong></li>
+<li>Un <code>ROLLBACK</code> n’y peut rien : le retour arrière passe par le script</li>
 </ul>
 </section>
-<section id="git-photographier-son-travail" class="slide level2 center">
-<h2>Git : photographier son travail</h2>
+<section id="point-de-sauvegarde-votre-commit" class="slide level2 center">
+<h2>Point de sauvegarde : votre commit</h2>
 <ul>
-<li>Dépôt : un dossier suivi par Git, avec son historique</li>
-<li>Commit : une photo du travail, avec un message (« S05 : table membre »)</li>
-<li>GitHub : une copie de votre dépôt sur Internet, votre sauvegarde</li>
-<li>Votre dépôt est privé, l’enseignant y est invité</li>
+<li>Un <strong>point de sauvegarde</strong>, c’est un état connu auquel on sait revenir</li>
+<li>Votre point de sauvegarde : un commit Git, avec son identifiant</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                                       <span class="co"># repérer le bon commit</span></span>
+<span id="cb6-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span>3a91c2e travaux/sprintboard.sql    <span class="co"># le restaurer</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Puis rejouez le script. <code>SAVEPOINT</code> existe en SQL : on le verra en S12.</p>
 </section>
-<section id="un-projet-deux-liens" class="slide level2 center">
-<h2>Un projet, deux liens</h2>
+<section id="git-deux-liens-un-dossier" class="slide level2 center">
+<h2>Git : deux liens, un dossier</h2>
 
 <img role="img" data-src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAwIDM0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iSW50ZXIsICdTZWdvZSBVSScsIEFyaWFsLCBzYW5zLXNlcmlmIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImZsZWNoZSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IgogICAgICAgICAgICBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0gMCAwIEwgMTAgNSBMIDAgMTAgeiIgZmlsbD0iIzE3MTgxZiIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgoKICA8IS0tIExlIGNvdXJzIChHaXRIdWIsIHByb2YpIC0tPgogIDxyZWN0IHg9IjI0IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgbGUgY291cnM8L3RleHQ+CiAgPHRleHQgeD0iMTI5IiB5PSI4NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+cHVibGnDqSBwYXIgbCdlbnNlaWduYW50PC90ZXh0PgogIDxyZWN0IHg9IjQ0IiB5PSIxMDQiIHdpZHRoPSIxNzAiIGhlaWdodD0iNjQiIHJ4PSI4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiMxNzE4MWYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEyOSIgeT0iMTMyIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iJ0pldEJyYWlucyBNb25vJywgQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZXBhaS1tMTY0PC90ZXh0PgogIDx0ZXh0IHg9IjEyOSIgeT0iMTUyIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5sZWN0dXJlIHNldWxlPC90ZXh0PgoKICA8IS0tIFZvdHJlIGNvcGllIChvcmRpbmF0ZXVyKSAtLT4KICA8cmVjdCB4PSIyOTQiIHk9IjQwIiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjIzMCIgcng9IjgiIGZpbGw9IiNmM2YzZWUiIHN0cm9rZT0iIzVmNjM2YyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSI2OCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE3MTgxZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vm90cmUgb3JkaW5hdGV1cjwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51biBzZXVsIGRvc3NpZXIgOiBlcGFpLW0xNjQvPC90ZXh0PgogIDxyZWN0IHg9IjMxNCIgeT0iMTA0IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjYwIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMTcxODFmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0MDAiIHk9IjEzMCIgZm9udC1zaXplPSIxMyIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnNlc3Npb25zLyBsYWJzLyBkYXRhLzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjE1MCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGUgY291cnMgOiBvbiBuZSBtb2RpZmllIHBhczwvdGV4dD4KICA8cmVjdCB4PSIzMTQiIHk9IjE4MiIgd2lkdGg9IjE3MiIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDAwIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50cmF2YXV4LzwvdGV4dD4KICA8dGV4dCB4PSI0MDAiIHk9IjIzMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dm90cmUgdHJhdmFpbCA6IG9uIHkgw6ljcml0PC90ZXh0PgoKICA8IS0tIFZvdHJlIGTDqXDDtHQgKEdpdEh1YikgLS0+CiAgPHJlY3QgeD0iNTY2IiB5PSI0MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZjNmM2VlIiBzdHJva2U9IiM1ZjYzNmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjY3MSIgeT0iNjgiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkdpdEh1YiDigJQgdm90cmUgZMOpcMO0dDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9Ijg2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wcml2w6ksIGVuc2VpZ25hbnQgaW52aXTDqTwvdGV4dD4KICA8cmVjdCB4PSI1ODYiIHk9IjEwNCIgd2lkdGg9IjE3MCIgaGVpZ2h0PSI2NCIgcng9IjgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzNhNGJiMyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNjcxIiB5PSIxMzIiIGZvbnQtc2l6ZT0iMTMiIGZvbnQtZmFtaWx5PSInSmV0QnJhaW5zIE1vbm8nLCBDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjM2E0YmIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5lcGFpLW0xNjQtdHJhdmF1eDwvdGV4dD4KICA8dGV4dCB4PSI2NzEiIHk9IjE1MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzVmNjM2YyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bGVjdHVyZSArIMOpY3JpdHVyZTwvdGV4dD4KCiAgPCEtLSBnaXQgcHVsbCA6IGNvdXJzIC0+IGNvcGllIC0tPgogIDxsaW5lIHgxPSIyMzYiIHkxPSIxMzYiIHgyPSIyOTAiIHkyPSIxMzYiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KICA8dGV4dCB4PSIyNjMiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmdpdCBwdWxsPC90ZXh0PgogIDx0ZXh0IHg9IjI2MyIgeT0iMTU4IiBmb250LXNpemU9IjExIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5vcmlnaW48L3RleHQ+CgogIDwhLS0gZ2l0IHB1c2ggOiBjb3BpZSAtPiB2b3RyZSBkw6lww7R0IC0tPgogIDxsaW5lIHgxPSI1MDgiIHkxPSIxMzYiIHgyPSI1NjIiIHkyPSIxMzYiIHN0cm9rZT0iIzE3MTgxZiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZsZWNoZSkiLz4KICA8dGV4dCB4PSI1MzUiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZm9udC1mYW1pbHk9IidKZXRCcmFpbnMgTW9ubycsIENvbnNvbGFzLCBtb25vc3BhY2UiIGZpbGw9IiMxNzE4MWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmdpdCBwdXNoPC90ZXh0PgogIDx0ZXh0IHg9IjUzNSIgeT0iMTU4IiBmb250LXNpemU9IjExIiBmaWxsPSIjNWY2MzZjIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5wZXJzbzwvdGV4dD4KCiAgPHRleHQgeD0iMjQiIHk9IjMwNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+b3JpZ2luID0gbGUgZMOpcMO0dCBkJ2/DuSB2aWVudCBsZSBjb3VycyDCtyBwZXJzbyA9IHZvdHJlIHByb3ByZSBkw6lww7R0LiBPbiBsaXQgbCd1biwgb24gw6ljcml0IGRhbnMgbCdhdXRyZS48L3RleHQ+CiAgPHRleHQgeD0iMjQiIHk9IjMyNCIgZm9udC1zaXplPSIxMyIgZmlsbD0iIzVmNjM2YyI+VW4gc2V1bCBkb3NzaWVyIHN1ciB2b3RyZSBtYWNoaW5lLCBkZXV4IGxpZW5zIDogYydlc3QgY2UgcXVlIHZvdXMgbWV0dGV6IGVuIHBsYWNlIGRhbnMgbGVzIGV4ZXJjaWNlcyAxIGV0IDIuPC90ZXh0Pgo8L3N2Zz4K" style="width:100.0%" class="r-stretch"></section>
 <section id="le-cycle-de-sauvegarde" class="slide level2 center">
 <h2>Le cycle de sauvegarde</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                           <span class="co"># qu&#39;est-ce qui a changé ?</span></span>
-<span id="cb4-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add travaux                      <span class="co"># choisir les fichiers</span></span>
-<span id="cb4-3"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;S05 : table membre&quot;</span>   <span class="co"># prendre la photo</span></span>
-<span id="cb4-4"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                             <span class="co"># l&#39;envoyer sur GitHub</span></span>
-<span id="cb4-5"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--no-edit</span>                   <span class="co"># recevoir le cours</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                           <span class="co"># qu&#39;est-ce qui a changé ?</span></span>
+<span id="cb7-2"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add travaux                      <span class="co"># choisir les fichiers</span></span>
+<span id="cb7-3"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;S05 : table membre&quot;</span>   <span class="co"># prendre la photo</span></span>
+<span id="cb7-4"><a href aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                             <span class="co"># l&#39;envoyer sur GitHub</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="synthèse" class="slide level2 center">
 <h2>Synthèse</h2>
 <ul>
 <li>Un script SQL rejouable, jamais de retouche à la souris</li>
-<li><code>CREATE TABLE</code> : une colonne par ligne, virgules, type, clé primaire</li>
-<li>Une erreur se lit à l’endroit cité et à la ligne d’avant</li>
-<li><code>git add</code>, <code>git commit</code>, <code>git push</code> : sauvegardez <code>sprintboard.sql</code></li>
+<li><code>CREATE TABLE</code> : une colonne par ligne, des virgules, un type, une clé primaire</li>
+<li><code>ROLLBACK</code> n’annule pas le DDL : on restaure le script, on le rejoue</li>
+<li>Une erreur se lit à l’endroit cité, et la faute est juste avant</li>
 </ul>
 </section>
-<section id="à-vous-7-exercices" class="slide level2 flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
-<h2>À vous : 7 exercices</h2>
+<section id="à-vous-6-exercices" class="slide level2 indigo flame center" data-background-gradient="linear-gradient(#252a38, #252a38)">
+<h2>À vous : 6 exercices</h2>
 <ol type="1">
 <li>Compte GitHub et dépôt personnel</li>
 <li>Configurer Git et relier votre dépôt</li>
 <li>Vos premières sauvegardes</li>
-<li>Le script de départ et <code>membre</code></li>
-<li>Écrire <code>projet</code></li>
-<li>Chasse aux erreurs (complément)</li>
-<li>Le script fait foi (complément)</li>
+<li>La table <code>membre</code> dans le script</li>
+<li>La table <code>projet</code></li>
+<li>Défi : cinq erreurs, sans aide</li>
 </ol>
 </section>
 <section id="la-suite" class="slide level2 dark center" data-background-gradient="radial-gradient(1100px 520px at 18% -8%, #1d1f27, transparent 60%), linear-gradient(#14151b, #14151b)">
 <h2>La suite</h2>
 <ul>
 <li>S06 : types variés (dates, décimaux), <code>ALTER TABLE</code></li>
-<li>PostgreSQL entre en scène : même modèle, autre dialecte</li>
-<li>Cinq tables de plus pour votre script</li>
+<li>Cinq tables de plus dans votre script</li>
+<li>Le rollback du DDL, en pratique</li>
 </ul>
 
 </section>
