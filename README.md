@@ -48,3 +48,7 @@ Adminer : <http://localhost:8080> — utilisateur `apprenti`, mot de passe
 - [`s03`](sessions/s03/)
 - [`s04`](sessions/s04/)
 - [`s05`](sessions/s05/)
+- [`s06`](sessions/s06/)
+- [`s07`](sessions/s07/)
+- [`s08`](sessions/s08/)
+- [`s09`](sessions/s09/)
